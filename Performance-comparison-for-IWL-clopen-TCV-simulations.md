@@ -1,11 +1,12 @@
 ## Overview
 
-This report analyzes the performance of three different TCV (Tokamak à Configuration Variable) gyrokinetic simulations with varying grid resolutions and computational resources. The simulations are using the clopen (closed+open) configuration which includes both sheath and twist-and-shift boundary conditions and adaptive sources.
-Each case is run for 200 time steps on NERSC Perlmutter GPU nodes.
+This report analyzes the performance of three different TCV (Tokamak à Configuration Variable) gyrokinetic simulations with varying grid resolutions and computational resources. The simulations use the IWL (Ion Wall Loss) boundary condition with adaptive sources and are run for 200 time steps on NERSC Perlmutter GPU nodes.
 
-The simulations suffer from poor scaling in field solves and boundary condition enforcement. The low to high increase in resolution leads to a 6.9x increase in runtime, with parallel efficiency decreasing at higher resolutions. Future optimization efforts should focus on the field solver and inter-node communication patterns to improve scaling to larger problem sizes.
+Moving from low-resolution case (1 node, 4 GPUs) to high-resolution case (4 nodes, 16 GPUs) results in parallel efficiency reduction of 13%.
 
-The collision terms remain the dominant computational cost (50-55% of Forward Euler time) across all resolutions, indicating good algorithmic stability but also highlighting the importance of optimizing these calculations for maximum performance.
+Field solves and boundary condition enforcement emerge as the primary bottlenecks. These components grow from ~25% of total runtime at low resolution to over 40% at high resolution. The Forward Euler step remains the most computationally intensive, but its relative cost decreases with resolution, dropping from 64% to 49% of total runtime.
+
+The collision terms remain consistently dominant within the Forward Euler computation (50-55% across all resolutions), while collision moments become relatively less expensive at higher resolutions (15.2% → 6.6%), indicating good scaling for this component.
 
 ### Simulation Configurations
 

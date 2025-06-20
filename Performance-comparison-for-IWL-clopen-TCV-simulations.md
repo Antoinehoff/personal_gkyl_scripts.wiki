@@ -88,10 +88,3 @@ Data output times scale with both grid size and data volume:
 [TCV_NT_3x2v_IWL_adapt_src_96x64x16x12x8_200steps_4nodes_perlmutter.txt](https://github.com/user-attachments/files/20840002/TCV_NT_3x2v_IWL_adapt_src_96x64x16x12x8_200steps_4nodes_perlmutter.txt)
 [TCV_NT_3x2v_IWL_adapt_src.txt](https://github.com/user-attachments/files/20840016/TCV_NT_3x2v_IWL_adapt_src.txt)
 
-
----
-
-### Navigation
-
-[Home](Home) | [gkylzero Repository](https://github.com/ammarhakim/gkylzero)
-

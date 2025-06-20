@@ -16,7 +16,9 @@ We compare adapting the source at each step (end of RK stage) or at each RK stag
 
 We do not see an effect of adapting the source at each stages vs. each steps.
 
-The figures below shows the source rates, boundary losses, total number of density and its time derivative with step-adapted for t<600mus and stage-adapted sources for t>=600mus. 
+The figures below shows the source rates, boundary losses, total number of density and its time derivative with:
+- step-adapted for $t<600$ $\mu$s,
+- stage-adapted sources for $t\geq600$ $\mu$s. 
 
 ![e3e8c6ef-ea39-446e-a775-d4979a35d473](https://github.com/user-attachments/assets/53e593f1-723b-4070-be36-c3d770153d05)
 

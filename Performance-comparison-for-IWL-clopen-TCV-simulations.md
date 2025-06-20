@@ -1,6 +1,7 @@
 ## Overview
 
-This report analyzes the performance of three different TCV (Tokamak à Configuration Variable) gyrokinetic simulations with varying grid resolutions and computational resources. The simulations use the IWL (Ion Wall Loss) boundary condition with adaptive sources and are run for 200 time steps on NERSC Perlmutter GPU nodes.
+This report analyzes the performance of three different TCV (Tokamak à Configuration Variable) gyrokinetic simulations with varying grid resolutions and computational resources. The simulations use the clopen (closed+open) configuration with both sheath and twist-and-shift boundary condition as well as adaptive sources. 
+We run for 200 time steps on NERSC Perlmutter GPU nodes with `gkylzero` commit ID [600a631](https://github.com/ammarhakim/gkylzero/tree/600a631b28ba4e9e8660094189695cc641430022).
 
 Moving from low-resolution case (1 node, 4 GPUs) to high-resolution case (4 nodes, 16 GPUs) results in parallel efficiency reduction of 13%.
 

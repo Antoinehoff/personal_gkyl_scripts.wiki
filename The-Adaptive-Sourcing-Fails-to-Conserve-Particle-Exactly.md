@@ -18,8 +18,9 @@ We do not see an effect of adapting the source at each stages vs. each steps.
 
 The figures below shows the source rates, boundary losses, total number of density and its time derivative with step-adapted for t<600mus and stage-adapted sources for t>=600mus. 
 
+![e3e8c6ef-ea39-446e-a775-d4979a35d473](https://github.com/user-attachments/assets/53e593f1-723b-4070-be36-c3d770153d05)
+
 ![a2ef94a4-67c9-4db4-a5be-63f15c204be4](https://github.com/user-attachments/assets/0edc5174-c1f3-400f-9713-9d2830a8b700)
 
-![e3e8c6ef-ea39-446e-a775-d4979a35d473](https://github.com/user-attachments/assets/53e593f1-723b-4070-be36-c3d770153d05)
 
 

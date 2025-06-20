@@ -1,3 +1,4 @@
-Welcome to the `personal_gkyl_scripts` wiki!
+This wiki is meant to store personnal experimentations with [gkylzero](https://github.com/ammarhakim/gkylzero) and related projects.
 
-Here I store analysis I performed using [Gkeyll](https://github.com/ammarhakim/gkylzero).
+#### Performance Analysis
+- **[TCV IWL Clopen Simulations](Performance-comparison-for-IWL-clopen-TCV-simulations.md)** - Performance comparison of gyrokinetic simulations with varying grid resolutions on NERSC Perlmutter GPU nodes

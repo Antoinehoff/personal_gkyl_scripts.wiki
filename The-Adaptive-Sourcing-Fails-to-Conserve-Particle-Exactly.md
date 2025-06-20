@@ -40,4 +40,3 @@ We can compare the timings between stage-adapted and step-adapted simulations.
 | **RK Stage-3 Failures** | 6 | 8 | +2 failures |
 | **Max RK Stage-2 dt diff** | 1.674 | 1.712 | +2.3% |
 | **Time Stepper Arithmetic** | 1.78 sec (2.16%) | 1.78 sec (2.57%) | 0% time, +0.4% relative |
-| **Total Accounted Time** | 79.76% | 95.13% | **+15.4%** accounting |

@@ -24,5 +24,6 @@ The figures below shows the source rates, boundary losses, total number of densi
 
 ![a2ef94a4-67c9-4db4-a5be-63f15c204be4](https://github.com/user-attachments/assets/0edc5174-c1f3-400f-9713-9d2830a8b700)
 
-
-
+We can compare the timings between stage-adapted and step-adapted simulations.
+[timings_adapt_stage.txt](https://github.com/user-attachments/files/20842488/timings_adapt_stage.txt)
+[timings_adapt_step.txt](https://github.com/user-attachments/files/20842531/timings_adapt_step.txt)

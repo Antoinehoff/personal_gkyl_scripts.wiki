@@ -38,5 +38,4 @@ We can compare the timings between stage-adapted and step-adapted simulations.
 | **Forward Euler Calls** | 882 | 890 | +8 calls |
 | **RK Stage-2 Failures** | 138 | 141 | +3 failures |
 | **RK Stage-3 Failures** | 6 | 8 | +2 failures |
-| **Max RK Stage-2 dt diff** | 1.674 | 1.712 | +2.3% |
 | **Time Stepper Arithmetic** | 1.78 sec (2.16%) | 1.78 sec (2.57%) | 0% time, +0.4% relative |

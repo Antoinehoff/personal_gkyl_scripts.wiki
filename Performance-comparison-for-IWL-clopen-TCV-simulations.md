@@ -80,3 +80,10 @@ Data output times scale with both grid size and data volume:
 | Low-res | 1.0 | 0.57 (56%) | 0.37 (36%) |
 | Medium-res | 2.6 | 1.42 (55%) | 1.01 (39%) |
 | High-res | 6.5 | 3.56 (55%) | 2.67 (41%) |
+
+### Source files
+[TCV_NT_3x2v_IWL_adapt_src_24x16x12x12x8_200steps_1nodes_perlmutter.txt](https://github.com/user-attachments/files/20840000/TCV_NT_3x2v_IWL_adapt_src_24x16x12x12x8_200steps_1nodes_perlmutter.txt)
+[TCV_NT_3x2v_IWL_adapt_src_48x32x16x12x8_200steps_2nodes_perlmutter.txt](https://github.com/user-attachments/files/20840001/TCV_NT_3x2v_IWL_adapt_src_48x32x16x12x8_200steps_2nodes_perlmutter.txt)
+[TCV_NT_3x2v_IWL_adapt_src_96x64x16x12x8_200steps_4nodes_perlmutter.txt](https://github.com/user-attachments/files/20840002/TCV_NT_3x2v_IWL_adapt_src_96x64x16x12x8_200steps_4nodes_perlmutter.txt)
+[TCV_NT_3x2v_IWL_adapt_src.txt](https://github.com/user-attachments/files/20840016/TCV_NT_3x2v_IWL_adapt_src.txt)
+

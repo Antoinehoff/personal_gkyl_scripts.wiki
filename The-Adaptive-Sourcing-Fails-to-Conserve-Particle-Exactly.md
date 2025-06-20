@@ -27,3 +27,17 @@ The figures below shows the source rates, boundary losses, total number of densi
 We can compare the timings between stage-adapted and step-adapted simulations.
 [timings_adapt_stage.txt](https://github.com/user-attachments/files/20842488/timings_adapt_stage.txt)
 [timings_adapt_step.txt](https://github.com/user-attachments/files/20842531/timings_adapt_step.txt)
+
+| Metric | Stage Adaptation | Step Adaptation | Difference |
+|--------|------------------|-----------------|------------|
+| **Total Time Loop** | 82.24 sec | 69.31 sec | **-15.7%** |
+| **Forward Euler Time** | 50.61 sec (61.55%) | 51.00 sec (73.59%) | +0.8% time, +12% relative |
+| **Sources (charged)** | 17.41 sec (34.39%) | 4.13 sec (8.10%) | **-76.3%** |
+| **Field Solves** | 6.68 sec (8.13%) | 6.77 sec (9.77%) | +1.3% time, +1.6% relative |
+| **Boundary Conditions** | 6.51 sec (7.91%) | 6.37 sec (9.19%) | -2.1% time, +1.3% relative |
+| **Forward Euler Calls** | 882 | 890 | +8 calls |
+| **RK Stage-2 Failures** | 138 | 141 | +3 failures |
+| **RK Stage-3 Failures** | 6 | 8 | +2 failures |
+| **Max RK Stage-2 dt diff** | 1.674 | 1.712 | +2.3% |
+| **Time Stepper Arithmetic** | 1.78 sec (2.16%) | 1.78 sec (2.57%) | 0% time, +0.4% relative |
+| **Total Accounted Time** | 79.76% | 95.13% | **+15.4%** accounting |

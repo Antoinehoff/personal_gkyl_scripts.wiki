@@ -93,5 +93,5 @@ Data output times scale with both grid size and data volume:
 
 ### Navigation
 
-[Home](Home.md) | [gkylzero Repository](https://github.com/ammarhakim/gkylzero)
+[Home](Home) | [gkylzero Repository](https://github.com/ammarhakim/gkylzero)
 

@@ -14,41 +14,41 @@ This page analyzes grad-B drift particle flux in post-processing from Gkeyll gyr
 The grad-B particle drift is expressed as:
 
 ```math
-v_∇B,s = (μ B × ∇B)/(q_s B²) = (1/2) m_s v_⊥² (b × ∇B)/(q_s B²)
+v_{∇B,s} = (μ B × ∇B)/(q_s B²) = (1/2) m_s v_⊥² (b × ∇B)/(q_s B²)
 ```
 
 ### Particle Flux Density
 
 To obtain the grad-B particle flux density, integrate over velocity space with the distribution function f_s:
 
-```
-Γ_∇B,s(x,t) = ∫ dv³ v_∇B f_s(x, v_∥, μ, t)
-             = p_⊥s/(q_s) × (b × ∇B)/B²
+```math
+Γ_{∇B,s}(x,t) = ∫ dv³ v_{∇B} f_s(x, v_∥, μ, t)
+             = p_{⊥s}/(q_s) × (b × ∇B)/B²
 ```
 
 Where the perpendicular pressure is defined as:
 
-```
-p_⊥s(x,t) = ∫ dv³ (1/2) m_s v_⊥² f_s(x, v_∥, μ, t)
+```math
+p_{⊥s}(x,t) = ∫ dv³ (1/2) m_s v_⊥² f_s(x, v_∥, μ, t)
 ```
 
 ### Total Particle Flux Through Flux Surface
 
 The total particle flux through a given flux surface is:
 
-```
-S_∇B,s(x,t) = ∫∫ dz dy Γ_∇B,s(x,t) · ∇x
+```math
+S_{∇B,s}(x,t) = ∫∫ dz dy Γ_{∇B,s}(x,t) · ∇x
 ```
 
 The integrand can be decomposed as:
 
-```
-Γ_∇B,s(x,t) · ∇x = M_s(x,t) G_∇B(x)
+```math
+Γ_{∇B,s}(x,t) · ∇x = M_s(x,t) G_{∇B}(x)
 ```
 
 Where:
-- **M_s(x,t) = p_⊥s/q_s**: Moment part (time and species dependent)
-- **G_∇B(x) = (b × ∇B)_x/B²**: Magnetic equilibrium part
+- **M_s(x,t) = p_{⊥s}/q_s**: Moment part (time and species dependent)
+- **G_{∇B}(x) = (b × ∇B)_x/B²**: Magnetic equilibrium part
 
 ## Source Models
 
@@ -56,24 +56,24 @@ Where:
 
 The adapted grad-B source automatically sets source rate to match particle loss rate at initial conditions:
 
-```
-s_ada(x) = -S_∇B,loss,0 × s_ana(x,t)/S_ana
+```math
+s_{ada}(x) = -S_{∇B,loss,0} × s_{ana}(x,t)/S_{ana}
 ```
 
 Where:
 
-```
-S_∇B,loss,0 = (2 n_s0 T_s0)/(3 q_s) × (b × ∇B)_x/B²
+```math
+S_{∇B,loss,0} = (2 n_{s0} T_{s0})/(3 q_s) × (b × ∇B)_x/B²
 ```
 
-Using the relation p_⊥s = (2/3) n_s T_s.
+Using the relation p_{⊥s} = (2/3) n_s T_s.
 
 ### True Flux Shape Source Rate
 
-A grad-B source model using the exact shape G_∇B instead of the η₂(z) envelope:
+A grad-B source model using the exact shape G_{∇B} instead of the η₂(z) envelope:
 
-```
-s_tf(x,t) = -M_s(x,0) G_∇B(x) max(-1/((2π v_t0²)^(3/2)) exp[-(v_∥-u_∥0)²+μB/m)/(2v_t0²)])
+```math
+s_{tf}(x,t) = -M_s(x,0) G_{∇B}(x) max(-1/((2π v_{t0}²)^{3/2}) exp[-(v_∥-u_{∥0})²+μB/m)/(2v_{t0}²)])
 ```
 
 ![Source Profile Comparison](figures/sada_vs_stf_profile.png)
@@ -90,8 +90,8 @@ s_tf(x,t) = -M_s(x,0) G_∇B(x) max(-1/((2π v_t0²)^(3/2)) exp[-(v_∥-u_∥0)�
 
 The grad-B heat flux for species s:
 
-```
-Q_∇B,s = n_s T_s u_∇B,s = T_s Γ_∇B,s
+```math
+Q_{∇B,s} = n_s T_s u_{∇B,s} = T_s Γ_{∇B,s}
 ```
 
 Units: [m/s × J/m³]
@@ -100,8 +100,8 @@ Units: [m/s × J/m³]
 
 Total energy loss due to grad-B loss by integrating heat flux crossing a flux surface:
 
-```
-dW_∇B,s/dt = ∫_S Q_∇B,s · dσ = ∫∫ dz dy Q_∇B,s · ∇x
+```math
+dW_{∇B,s}/dt = ∫_S Q_{∇B,s} · dσ = ∫∫ dz dy Q_{∇B,s} · ∇x
 ```
 
 ## Generalized Flux Through Any Surface
@@ -110,54 +110,54 @@ dW_∇B,s/dt = ∫_S Q_∇B,s · dσ = ∫∫ dz dy Q_∇B,s · ∇x
 
 Heat flux can be generally defined as:
 
-```
+```math
 Q_s = n_s · T_s · u_s
 ```
 
 Where the total advection velocity includes all drift contributions:
 
-```
-u_s = u_E×B + u_∇B,s + u_∥,s
+```math
+u_s = u_{E×B} + u_{∇B,s} + u_{∥,s}
 ```
 
 ### E×B Drift
 
-```
-u_E×B = (E × B)/B² = -(∇φ × B)/B²
+```math
+u_{E×B} = (E × B)/B² = -(∇φ × B)/B²
 ```
 
 Component-wise expression:
 
-```
-(u_E×B)^i = -(1/JB)(∂_j φ b_k - ∂_k φ b_j)
+```math
+(u_{E×B})^i = -(1/JB)(∂_j φ b_k - ∂_k φ b_j)
 ```
 
 ### Grad-B Drift
 
-```
-u_∇B,s = (T_⊥,s)/(q_s B) × (b × ∇B)/B²
+```math
+u_{∇B,s} = (T_{⊥,s})/(q_s B) × (b × ∇B)/B²
 ```
 
 Component-wise expression:
 
-```
-(u_∇B,s)^i = (T_⊥,s)/(q_s JB) × (b_j ∂B/∂k - b_k ∂B/∂j)
+```math
+(u_{∇B,s})^i = (T_{⊥,s})/(q_s JB) × (b_j ∂B/∂k - b_k ∂B/∂j)
 ```
 
 ### Total Power Through Surface
 
 Total power passing through surface S with normal surface element dσ = dσ ∇i:
 
-```
-P_S,i = Σ_s ∫∫_S Q_s · ∇i dσ = Σ_s ∫∫_S (Q_s)^i dσ
+```math
+P_{S,i} = Σ_s ∫∫_S Q_s · ∇i dσ = Σ_s ∫∫_S (Q_s)^i dσ
 ```
 
 ### Total Domain Power Loss
 
 Total power leaving the numerical domain:
 
-```
-P_out = P_x=0,x + P_x=Lx,x + P_y=0,y + P_y=Ly,y + P_z=0,z + P_z=Lz,z
+```math
+P_{out} = P_{x=0,x} + P_{x=L_x,x} + P_{y=0,y} + P_{y=L_y,y} + P_{z=0,z} + P_{z=L_z,z}
 ```
 
 ---

@@ -13,8 +13,8 @@ Two alternative TCBCs were explored to improve upon the simple φ = 0 condition:
 #### Option 1: Flux Surface Averaged Potential
 
 **Implementation**: Set TCBC to flux surface average of potential
-```
-φ_TCBC = ⟨φ⟩_flux_surface
+```math
+φ_{TCBC} = ⟨φ⟩_{fs}
 ```
 
 **Results**:
@@ -26,8 +26,8 @@ Two alternative TCBCs were explored to improve upon the simple φ = 0 condition:
 #### Option 2: Electron Temperature-Dependent Model
 
 **Implementation**: Model TCBC as function of electron temperature at target corner
-```
-φ_TCBC = f(T_e,target)
+```math
+φ_{TCBC} = f(T_{e,target})
 ```
 
 **Results**:

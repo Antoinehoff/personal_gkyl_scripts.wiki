@@ -29,9 +29,9 @@ At finite resolution, interpolation introduces diffusion, breaking this identity
 ### Boundary Condition Requirements
 
 The updated field φ̃ must satisfy:
-```
-T_UL(φ̃_L) = φ̃_U
-T_LU(φ̃_U) = φ̃_L
+```math
+T_{UL}(φ̃_L) = φ̃_U\\
+T_{LU}(φ̃_U) = φ̃_L
 ```
 
 ## Implementation Methods
@@ -39,8 +39,8 @@ T_LU(φ̃_U) = φ̃_L
 ### Phase 1: One-Side Update
 
 **Method**: Apply TSBC on lower side only
-```
-φ̃_L = T_LU(φ_U)
+```math
+φ̃_L = T_{LU}(φ_U)\\
 φ̃_U = φ_U
 ```
 

@@ -40,10 +40,10 @@ Where:
 The integral over a surface in DG representation:
 
 ```math
-∫∫ dz dy A(x,y,z) = Σ_{ijk}^{N_c} Σ_n^{N_b} A_{ijk}^{(n)} ∫∫_{c_jk} φ_{ijk}^{(n)}(x,y,z) dz dy
+∫∫ dz dy A(x,y,z) = Σ_{ijk}^{N_c} Σ_n^{N_b} A_{ijk}^{(n)} ∫∫_{c_{jk}} φ_{ijk}^{(n)}(x,y,z) dz dy
 ```
 
-Where the integration is performed over cell c_jk.
+Where the integration is performed over cell c_{jk}.
 
 ---
 

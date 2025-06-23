@@ -13,17 +13,17 @@ The higher order Miller geometry extends the standard Miller parametrization by 
 The higher order Miller geometry is defined as:
 
 **Major radius R(r,θ):**
-```
+```math
 R(r,θ) = R₀ + r cos(θ) + 
-         r(κ⁻¹-1)/(κ⁻¹+1) × [q(r)s(r)+6qₐ]/[qₛs(a₀)+6qₐ] cos(θ) + 
-         δr²/(4a₀) × [q(r)s(r)+4qₐ]/[qₛs(a₀)+4qₐ] cos(2θ)
+         r(κ^{-1}-1)/(κ^{-1}+1) × [q(r)s(r)+6q_a]/[q_s s(a₀)+6q_a] cos(θ) + 
+         δr²/(4a₀) × [q(r)s(r)+4q_a]/[q_s s(a₀)+4q_a] cos(2θ)
 ```
 
 **Vertical coordinate Z(r,θ):**
-```
+```math
 Z(r,θ) = r sin(θ) - 
-         r(κ⁻¹-1)/(κ⁻¹+1) × [q(r)s(r)+6qₐ]/[qₛs(a₀)+6qₐ] sin(θ) -
-         δr²/(4a₀) × [q(r)s(r)+4qₐ]/[qₛs(a₀)+4qₐ] sin(2θ)
+         r(κ^{-1}-1)/(κ^{-1}+1) × [q(r)s(r)+6q_a]/[q_s s(a₀)+6q_a] sin(θ) -
+         δr²/(4a₀) × [q(r)s(r)+4q_a]/[q_s s(a₀)+4q_a] sin(2θ)
 ```
 
 ### Parameter Definitions
@@ -33,8 +33,8 @@ Z(r,θ) = r sin(θ) -
 - **θ**: Poloidal angle
 - **κ**: Elongation parameter
 - **δ**: Triangularity parameter
-- **qₐ**: Safety factor at magnetic axis
-- **qₛ**: Safety factor at separatrix
+- **q_a**: Safety factor at magnetic axis
+- **q_s**: Safety factor at separatrix
 - **a₀**: Minor radius at outboard midplane
 - **q(r)**: Safety factor profile
 - **s(r)**: Magnetic shear profile
@@ -43,16 +43,16 @@ Z(r,θ) = r sin(θ) -
 
 ### Quadratic Safety Factor Profile
 
-```
-q(r) = qₐ + (qₛ - qₐ)(r/a_mid)²
+```math
+q(r) = q_a + (q_s - q_a)(r/a_{mid})²
 ```
 
 This provides a realistic q-profile that increases quadratically from axis to edge.
 
 ### Magnetic Shear Profile
 
-```
-s(r) = (r/q(r)) × dq/dr = 2(qₛ - qₐ)/q(r) × (r/a_mid)²
+```math
+s(r) = (r/q(r)) × dq/dr = 2(q_s - q_a)/q(r) × (r/a_{mid})²
 ```
 
 The shear quantifies the rate of change of field line pitch with radius.
@@ -62,33 +62,33 @@ The shear quantifies the rate of change of field line pitch with radius.
 ### Radial Derivatives
 
 **∂R/∂r:**
-```
+```math
 ∂R/∂r = cos(θ) + 
-        (κ⁻¹-1)/(κ⁻¹+1) × [q'(r)s(r)+q(r)s'(r)]/[qₛs(a₀)+6qₐ] cos(θ) + 
-        δr/(2a₀) × [q'(r)s(r)+q(r)s'(r)]/[qₛs(a₀)+4qₐ] cos(2θ)
+        (κ^{-1}-1)/(κ^{-1}+1) × [q'(r)s(r)+q(r)s'(r)]/[q_s s(a₀)+6q_a] cos(θ) + 
+        δr/(2a₀) × [q'(r)s(r)+q(r)s'(r)]/[q_s s(a₀)+4q_a] cos(2θ)
 ```
 
 **∂Z/∂r:**
-```
+```math
 ∂Z/∂r = sin(θ) - 
-        (κ⁻¹-1)/(κ⁻¹+1) × [q'(r)s(r)+q(r)s'(r)]/[qₛs(a₀)+6qₐ] sin(θ) - 
-        δr/(2a₀) × [q'(r)s(r)+q(r)s'(r)]/[qₛs(a₀)+4qₐ] sin(2θ)
+        (κ^{-1}-1)/(κ^{-1}+1) × [q'(r)s(r)+q(r)s'(r)]/[q_s s(a₀)+6q_a] sin(θ) - 
+        δr/(2a₀) × [q'(r)s(r)+q(r)s'(r)]/[q_s s(a₀)+4q_a] sin(2θ)
 ```
 
 ### Poloidal Derivatives
 
 **∂R/∂θ:**
-```
+```math
 ∂R/∂θ = -r sin(θ) - 
-         r(κ⁻¹-1)/(κ⁻¹+1) × [q(r)s(r)+6qₐ]/[qₛs(a₀)+6qₐ] sin(θ) - 
-         δr²[q(r)s(r)+4qₐ]/[2a₀(qₛs(a₀)+4qₐ)] sin(2θ)
+         r(κ^{-1}-1)/(κ^{-1}+1) × [q(r)s(r)+6q_a]/[q_s s(a₀)+6q_a] sin(θ) - 
+         δr²[q(r)s(r)+4q_a]/[2a₀(q_s s(a₀)+4q_a)] sin(2θ)
 ```
 
 **∂Z/∂θ:**
-```
+```math
 ∂Z/∂θ = r cos(θ) - 
-         r(κ⁻¹-1)/(κ⁻¹+1) × [q(r)s(r)+6qₐ]/[qₛs(a₀)+6qₐ] cos(θ) - 
-         δr²[q(r)s(r)+4qₐ]/[2a₀(qₛs(a₀)+4qₐ)] cos(2θ)
+         r(κ^{-1}-1)/(κ^{-1}+1) × [q(r)s(r)+6q_a]/[q_s s(a₀)+6q_a] cos(θ) - 
+         δr²[q(r)s(r)+4q_a]/[2a₀(q_s s(a₀)+4q_a)] cos(2θ)
 ```
 
 ---

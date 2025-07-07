@@ -1,9 +1,5 @@
-# TCV Simulation Parameter Study Report
-
 ## Overview
 This report documents recent simulation results testing parameter modifications in TCV simulations.
-
-## Parameter Modifications Tested
 
 ### 1. Corrected Q-Profile (with Shafranov Shift)
 - **Implementation**: Applied Shafranov shift correction to q-profile.

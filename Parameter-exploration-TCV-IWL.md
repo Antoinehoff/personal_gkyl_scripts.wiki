@@ -26,8 +26,8 @@ This report documents recent simulation results testing parameter modifications 
 
 |  | |
 |---|---|
-| ![](figures/NT_baseline_qshaf_mvsrc_src_ni.png) | |
-| _Ion source density injection rate._ |  |
+| ![](figures/NT_baseline_qshaf_mvsrc_src_ni.png) | ![](figures/NT_baseline_src_ni.png) |
+| _Ion source density injection with $\sigma_x=0.7x_{LCFS}$ (left), and $\sigma_x=0.5x_{LCFS}$ (right)._ |
 |||
 | ![](figures/NT_baseline_qshaf_mvsrc_dens.png) |  |
 | _OBMP densities, NT baseline resolution, restart from NT baseline simulation with Shafranov shift in q-profile and source moved closer to limiter._|

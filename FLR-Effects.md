@@ -15,36 +15,54 @@ However, a non-negligible error is made for the ions since Gkeyll aims to solve 
 
 #### FLR effects using Padé approximants
 It is possible to include ion FLR effects to a higher order by considering Padé approximations of the Bessel functions that acts as a coordinate transformation operator from the gyrocenter to the particle position.
-The two Padé approximants considered here are:
+We write the finite Larmor radius (FLR) QNE as,
 \[
-    \Gamma_0 = \frac{1}{1 - \nabla \rho_i^2 \nabla_\perp}, \quad \Gamma_1 = \frac{1}{1 - \frac{1}{2}\nabla \rho_i^2 \nabla_\perp},
+   \sum_sq_sn_{s0} (1-\Gamma^s_0) \frac{q_s\phi}{T_s} = \sum_s q_s \Gamma^s_1n_s^g.
 \]
-note that for $k_\perp \rho_i\ll 1$, these operators are reduced to the identity operator, $\Gamma_0 = \Gamma_1 = 1$. We write the Padé finite Larmor radius (PFLR) QNE as,
+We now neglect electron FLR effects ($k_\perp \rho_e\ll 1$) and assume that the electron density is uniform in the electron Larmor radius scale, i.e. $n_e^g = n_e$, which yields $\Gamma^e_0 = \Gamma^e_1 = 1$ and $n_e^g = n_e$. 
+The FLRi QNE writes now,
 \[
-   \epsilon_0 (1-\Gamma_0) \phi = q_i \Gamma_1n_i^g  - e n_e,
+   \sum_i q_i n_{i0} (1-\Gamma^i_0) \frac{q_i\phi}{T_i} = \sum_s q_i \Gamma^i_1n_i^g - e n_e.
 \]
-where the potential is now modified by the operator $\Gamma_0$ and the gyrocenter ion density is modified by the operator $\Gamma_1$.  Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, and noting that
+We consider the two Padé approximants:
 \[
-    1-\Gamma_0 = -\frac{\rho_{i0}^2 \nabla^2_\perp}{1 - \rho_{i0}^2 \nabla^2_\perp},
+    \Gamma^s_0 = \frac{1}{1 - \nabla \rho_s^2 \nabla_\perp}, \quad \Gamma^s_1 = \frac{1}{1 - \frac{1}{2}\nabla \rho_s^2 \nabla_\perp}.
 \]
-we can rewrite the PFLR QNE as,
+Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, and background densities and temperature, we write the Padé approximants as,
 \[
-   -\epsilon_0 \nabla^2_\perp\left[\frac{\rho_{i0}^2}{1 - \rho_{i0}^2 \nabla^2_\perp}\phi\right] = q_i \left[\frac{1}{1 - \frac{1}{2}\nabla \rho_i^2 \nabla_\perp} n_i^g\right]  - e n_e,
+    1-\Gamma_0 = -\frac{\rho_{i0}^2 \nabla^2_\perp}{1 - \rho_{i0}^2 \nabla^2_\perp}.
 \]
-or more compactly,
+Thus we write the Padé FLRi QNE as,
 \[
-   -\epsilon_0 \nabla^2_\perp\hat\phi = q_i \tilde n_i^g  - e n_e,
+    -\sum_i n_{i0}\frac{m_i}{B^2}\nabla^2_\perp\left[\frac{1}{1 - \rho_{i0}^2 \nabla^2_\perp}\phi\right] = -\sum_i q_i \left[\frac{1}{1 - \frac{1}{2}\nabla \rho_i^2 \nabla_\perp} n_i^g\right]  - e n_e,
+\]
+where we used
+\[
+    \frac{q^2_i}{T_{i0}} \rho_{i0}^2 =\frac{q^2_i}{T_{i0}} \frac{v^2_{ti0}}{\Omega_{i0}^2} =\frac{q^2_i}{T_{i0}} \frac{T_{i0}}{m_i}\frac{m_i^2}{q_i^2B^2} =    \frac{m_i}{B^2}.
+\]
+More compactly, the Padé FLRi QNE writes,
+\[
+   -\nabla^2_\perp\hat\phi = \sum_i q_i \tilde n_i^g  - e n_e,
 \]
 which is of the same form as the original QNE, but with a modified potential, $\hat\phi$, and gyrocenter ion density, $\tilde n_i^g$. [In the following we note $\hat g = \Gamma_0 g$ and $\tilde g = \Gamma_1 g$.]
-The modified potential is linked the original one through the Helmholtz equation,
+The modified potential is linked the original one through the equation,
 \[
-   \left(1 - \rho_{i0}^2 \nabla^2_\perp\right)\hat\phi = \rho_{i0}^2\phi.
+   \hat\phi = \sum_i n_{i0}\frac{m_i}{B^2}\left[\frac{1}{1 - \rho_{i0}^2 \nabla^2_\perp}\phi\right].
 \]
-Similarly, the modified gyrocenter ion density is given by the solution of the equation,
+More easily, the modified gyrocenter ion density is given by the solution of the equation,
 \[
     \left(1 - \frac{1}{2}\rho_{i0}^2 \nabla_\perp^2\right)\tilde n_i^g = n_i^g.
 \]
 
+##### Single ion limit
+We consider now only one ion species, and we drop the index $i$ in the equations above. The Padé FLR QNE writes,
+\[
+   -\nabla^2_\perp\hat\phi = q_i \tilde n_i^g  - e n_e.
+\]
+In this case, it is easy to obtain the original potential $\phi$ from the modified one $\hat\phi$ as, 
+\[
+   \phi = \frac{B^2}{m_i n_{i0}} \left(1 - \rho_{i0}^2 \nabla^2_\perp\right)\hat\phi.
+\]
 #### FLR QNE in Gkeyll
 
 Gkeyll has the infrastructure to solve the inhomogeneous Helmholtz equation,
@@ -53,7 +71,11 @@ Gkeyll has the infrastructure to solve the inhomogeneous Helmholtz equation,
 \]
 Let us write this functionality
 \[
-    \psi = \texttt{solveHelmholtz}(a, b, c)
+    \psi \leftarrow \texttt{solveHelmholtz}(a, b, c)
+\]
+Solving the Laplace equation (or Poisson equation) is a special case of the Helmholtz equation with $a=0$ and $b=\epsilon_0$, i.e.
+\[
+    \phi \leftarrow \texttt{solveHelmholtz}(0, \epsilon_0, q_i n_i^g - e n_e).
 \]
 At each RK stage, Gkeyll needs to compute the electrostatic potential $\phi$ from the current distribution functions $f_s$ using the PFLR QNE:
 1. To build the right-hand side (RHS), we evaluate the gyrocenter ion density, and electron density as,
@@ -63,21 +85,59 @@ At each RK stage, Gkeyll needs to compute the electrostatic potential $\phi$ fro
 respectively. 
 2. We compute the modified gyrocenter ion density by solving its Helmholtz equation,
 \[
-    \tilde n_i^g = \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{i0}^2,~c=n_i^g\right).
+    \tilde n_i^g \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{i0}^2,~c=n_i^g\right).
 \]
 3. We compute the modified potential by solving the PFLR QNE,
 \[
-    \hat\phi = \texttt{solveHelmholtz}\left(a=0,~b=\epsilon_0,~c=q_i \hat n_i^g - e n_e\right).
+    \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=\epsilon_0\rho_{i0}^2,~c=q_i \hat n_i^g - e n_e\right).
 \]
 4. We obtain the electrostatic potential by evaluating,
 \[
-   \phi = \frac{\left(1 - \rho_{i0}^2 \nabla^2_\perp\right)}{\rho_{i0}^2}\hat\phi.
+   \phi \leftarrow \left(1 - \rho_{i0}^2 \nabla^2_\perp\right)\hat\phi.
 \]
 5. We compute $\tilde \phi$ from the potential $\phi$ as,
 \[
-    \tilde \phi = \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{i0}^2,~c=\phi\right).
+    \tilde \phi = \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{i0}^{2},~c=\phi\right).
 \]
 which enters the Hamiltonian as the FLR corrected potential term, i.e.
 \[
     H_s = \frac{1}{2} m_s v_\parallel^2 + \mu B + q_s \tilde \phi.
 \]
+
+#### Notes on current implementation (08/06/25)
+In the current state of Gkeyll, the field is computed at each RK stage from the densities using the updater defined as ([L247](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L247))
+```c
+f->deflated_fem_poisson = gkyl_deflated_fem_poisson_new(app->grid, app->basis_on_dev, app->basis,
+    app->local, f->global_sub_range, f->epsilon, 0, f->info.poisson_bcs, f->info.bias_plane_list, app->use_gpu);
+```
+or using the `gkyl_fem_poisson_perp_new` function. Using this updater performs step 1 and 3 above but seems to **skip step 2**, assuming $\tilde n_i^g = n_i^g$. This may not be a problem, but it should be added.
+At this stage (~3) we have
+\[
+    \phi = \texttt{solveHelmholtz}(0, \epsilon_0, q_i n_i^g - e n_e),
+\]
+
+Next, the current code uses an FLR operator, `flr_op`, defined as ([L439](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L439))
+```c
+f->flr_op = gkyl_deflated_fem_poisson_new(app->grid, app->basis_on_dev, app->basis,
+    app->local, app->local, f->flr_rhoSq_sum, f->flr_kSq, flr_bc, NULL, app->use_gpu);
+```
+to solve a new Helmholtz problem with $a=-1$ ([L423](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L423)) and $b=\sum_s \rho_s^2$ ([L416](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L416)). The `flr_op` updater is used line ([L616](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L616)) solving the equation
+\[
+    \left(1 - \rho_{i0}^2 \nabla_\perp^2\right) \varphi = \phi,
+\]
+for $\varphi$. It is unclear to me what $\varphi$ represents.We should instead evaluate
+\[
+   \phi \leftarrow \frac{\left(1 - \rho_{i0}^2 \nabla^2_\perp\right)}{\rho_{i0}^2}\phi.
+\]
+to perform step 4 above.
+
+Finally, we should compute $\tilde \phi$ using an updater similar to the one used for $\phi$ but with $a=-1$ and $b=\frac{1}{2}\rho_{i0}^2$, i.e.
+```c
+    f->flr_op = gkyl_deflated_fem_poisson_new(app->grid, app->basis_on_dev, app->basis,
+      app->local, app->local, 1, f->flr_kSq, flr_bc, NULL, app->use_gpu);
+```
+to solve the equation
+\[
+    \left(1 - \frac{1}{2}\rho_{i0}^2 \nabla_\perp^2\right) \tilde \phi = \phi,
+\]
+for $\tilde \phi$. This would perform step 5 above.

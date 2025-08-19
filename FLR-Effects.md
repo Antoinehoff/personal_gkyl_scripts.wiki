@@ -1,152 +1,132 @@
-At the lowest order, FLR effects are included in Gkeyll via the polarization term in the quasi-neutrality equation (QNE), i.e.
-```math
-   q_i n_i - en_e = q_i n_i^g + \nabla \cdot \left( \epsilon \nabla_\perp \phi \right)  - e n_e = 0
-```
-where $\epsilon=\sum_s m_s n_s/B^2$ is the permittivity, $n_i^g$ is the gyrocenter ion density, and $n_e$ is the electron density.
-For now, Gkeyll considers a constant permittivity, $\epsilon =  \epsilon_0$, so that the QNE writes (~Boussinesq approximation),
-```math
-   -\epsilon_0 \nabla_\perp^2 \phi = q_i n_i^g  - e n_e,
-```
-where the densities are computed from the first moment of the distribution functions.
-
-A hidden approximation is made in the QNE presented above. Gkeyll computes the gyrocenter ion density, $n_i^g$, from the first moment of the distribution function in guiding center coordinates, and uses it in the QNE, which is not strictly correct, as the QNE is valid at the particle position.
-For the electron, we can assume that the electron density is uniform in the electron Larmor radius scale, hence $n_e \simeq n_e^g$, since we are considering fluctuations much larger than the electron Larmor radius.
-However, a non-negligible error is made for the ions since Gkeyll aims to solve the GK equation for fluctuations larger or comparable to the ion Larmor radius.
-
 #### FLR effects using Padé approximants
 It is possible to include ion FLR effects to a higher order by considering Padé approximations of the Bessel functions that acts as a coordinate transformation operator from the gyrocenter to the particle position.
-We write the finite Larmor radius (FLR) QNE as  [W. Dorland thesis eq. 2.4],
+Gkeyll considers the finite Larmor radius (FLR) QNE as  [W. Dorland thesis eq. 2.4],
 ```math
-   \sum_sq_sn_{s0} (1-\Gamma^s_0) \frac{q_s\phi}{T_s} = \sum_s q_s \Gamma^s_1n_s^g.
+   \sum_sq_sn_{s0} (1-\Gamma^s_0) \frac{q_s\phi}{T_s} = \sum_s q_s \Gamma^s_1n_s^g. \qquad\textrm{(i)}
 ```
-We now neglect electron FLR effects ($k_\perp \rho_e\ll 1$) and assume that the electron density is uniform in the electron Larmor radius scale, i.e. $n_e^g = n_e$, which yields $\Gamma^e_0 = \Gamma^e_1 = 1$ and $n_e^g = n_e$. 
-The FLRi QNE writes now,
+We can neglect FLR effects ($k_\perp \rho_e\ll 1$) but Gkeyll aims to treat every species in the same manner.
+However we assume background values for density and temperature appearing in (i) such that they commute with the operator $\nabla_\perp$.
+We consider now the two Padé approximants for the FLR operators,
 ```math
-   \sum_i q_i n_{i0} (1-\Gamma^i_0) \frac{q_i\phi}{T_i} = \sum_s q_i \Gamma^i_1n_i^g - e n_e.
+    \Gamma^s_0 = \frac{1}{1 - \nabla \rho_s^2 \nabla_\perp}, \quad \Gamma^s_1 = \frac{1}{1 - \frac{1}{2}\nabla \rho_s^2 \nabla_\perp}. \qquad\textrm{(ii)}
 ```
-We consider the two Padé approximants:
+Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, we write the Padé approximants as,
 ```math
-    \Gamma^s_0 = \frac{1}{1 - \nabla \rho_s^2 \nabla_\perp}, \quad \Gamma^s_1 = \frac{1}{1 - \frac{1}{2}\nabla \rho_s^2 \nabla_\perp}.
+    1-\Gamma^s_0 = -\frac{\rho_{s0}^2 \nabla^2_\perp}{1 - \rho_{s0}^2 \nabla^2_\perp}. \qquad\textrm{(iii)}
 ```
-Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, and background densities and temperature, we write the Padé approximants as,
+The Padé version of the FLR QNE (i) reads,
 ```math
-    1-\Gamma_0 = -\frac{\rho_{i0}^2 \nabla^2_\perp}{1 - \rho_{i0}^2 \nabla^2_\perp}.
-```
-Thus we write the Padé FLRi QNE as,
-```math
-    -\sum_i n_{i0}\frac{m_i}{B^2}\nabla^2_\perp\left[\frac{1}{1 - \rho_{i0}^2 \nabla^2_\perp}\phi\right] = -\sum_i q_i \left[\frac{1}{1 - \frac{1}{2}\nabla \rho_i^2 \nabla_\perp} n_i^g\right]  - e n_e,
+    -\sum_s n_{s0}\frac{m_s}{B^2}\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\phi\right] = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2}\nabla \rho_s^2 \nabla_\perp} n_s^g\right], \qquad\textrm{(iv)}
 ```
 where we used
 ```math
-    \frac{q^2_i}{T_{i0}} \rho_{i0}^2 =\frac{q^2_i}{T_{i0}} \frac{v^2_{ti0}}{\Omega_{i0}^2} =\frac{q^2_i}{T_{i0}} \frac{T_{i0}}{m_i}\frac{m_i^2}{q_i^2B^2} =    \frac{m_i}{B^2}.
+    \frac{q^2_s}{T_{s0}} \rho_{s0}^2 =\frac{q^2_s}{T_{s0}} \frac{v^2_{ts0}}{\Omega_{s0}^2} =\frac{q^2_s}{T_{s0}} \frac{T_{s0}}{m_s}\frac{m_s^2}{q_s^2B^2} =    \frac{m_s}{B^2}. \qquad\textrm{(v)}
 ```
 More compactly, the Padé FLRi QNE writes,
 ```math
-   -\nabla^2_\perp\hat\phi = \sum_i q_i \bar n_i^g  - e n_e,
+   -\nabla^2_\perp\hat\phi = \sum_i q_s \bar n_s^g, \qquad\textrm{(vi)}
 ```
-which is of the same form as the original QNE, but with a modified potential, $\hat\phi$, and gyrocenter ion density, $\bar n_i^g$. [In the following we note $\hat g = \Gamma_0 g$ and $\bar g = \Gamma_1 g$.]
+which is of the same form as the original QNE, but with a modified potential, $\hat\phi$, and gyrocenter density, $\bar n_s^g$. 
+[In the following we denote $\hat g := \Gamma_0 g$ and $\bar g := \Gamma_1 g$.]
 The modified potential is linked the original one through the equation,
 ```math
-   \hat\phi = \sum_i n_{i0}\frac{m_i}{B^2}\left[\frac{1}{1 - \rho_{i0}^2 \nabla^2_\perp}\right]\phi.
+   \hat\phi = \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi. \qquad\textrm{(vii)}
 ```
-Retrieving the original potential $\phi$ from the modified one $\hat\phi$ is not trivial when considering multiple ion species.
-More easily, the modified gyrocenter ion density is given by the solution of the Helmholtz equation,
+The modified gyrocenter ion density is given by the solution of the Helmholtz equation,
 ```math
-    \left(1 - \frac{1}{2}\rho_{i0}^2 \nabla_\perp^2\right)\bar n_i^g = n_i^g.
+    \left(1 - \frac{1}{2}\rho_{s0}^2 \nabla_\perp^2\right)\bar n_s^g = n_s^g, \qquad\textrm{(viii)}
+```
+which is separable for each species.
+Finally, the Hamiltonian for the species $s$ reads,
+```math
+    H_s = \frac{1}{2} m_s v_\parallel^2 + \mu B + q_s \bar \phi, \qquad\textrm{(ix)}
+```
+where $\bar \phi$ is the modified potential defined by
+```math
+    \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \frac{1}{2}\rho_{s0}^2 \nabla^2_\perp}\right]\bar\phi =\phi. \qquad\textrm{(x)}
 ```
 
-##### Single ion limit
-We consider now only one ion species. In this case, the Padé FLR QNE writes,
-```math
-   -\nabla^2_\perp\hat\phi = q_i \bar n_i^g  - e n_e.
-```
-It is now easy to obtain the original potential $\phi$ from the modified one $\hat\phi$, which requires to evaluate, 
-```math
-   \phi = \frac{B^2}{m_i n_{i0}} \left(1 - \rho_{i0}^2 \nabla^2_\perp\right)\hat\phi.
-```
-#### FLR QNE in Gkeyll
-
+#### Strategies to solve the FLR QNE for $\bar\phi$
 Gkeyll has the infrastructure to solve the inhomogeneous Helmholtz equation for $\psi$,
 ```math
-     [- a - b \nabla_\perp^2 ] \psi= c,
+     [- a - b \nabla_\perp^2 ] \psi= c, \qquad\textrm{(xi)}
 ```
 which we write in pseudo-code as,
 ```math
-    \psi \leftarrow \texttt{solveHelmholtz}(a, b, c).
+    \psi \leftarrow \texttt{solveHelmholtz}(a, b, c). \qquad\textrm{(xii)}
 ```
-Solving the Laplace equation (or Poisson equation) is a special case of the Helmholtz equation with $a=0$ and $b=\epsilon_0$, i.e.,
+##### Getting the charge density (easy)
+Knowing the current distribution functions $f_s$, we can compute the gyrocenter density as,
 ```math
-    \phi \leftarrow \texttt{solveHelmholtz}(0, \epsilon_0, q_i n_i^g - e n_e),
+    n_s^g = \int dv^3 J f_s, \quad\textrm{(xiii)}
 ```
-for the long-wavelength limit.
-At each RK stage, Gkeyll needs to compute the electrostatic potential $\phi$ from the current. distribution functions $f_s$.
-Considering the PFLRi QNE presented above, we can summarize the steps to compute the electrostatic potential $\phi$ as follows:
-1. Evaluate the gyrocenter ion density, and electron density,
+where $J$ is the Jacobian of the coordinate transformation from particle to gyrocenter coordinates.
+Then, we can compute the modified gyrocenter ion density $\bar n_i^g$ by solving the Helmholtz equation (viii), 
 ```math
-    n_i^g = \int dv^3 J f_i,\quad n_e = \int dv^3 J f_e.
+    n_s^g \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{s0}^2,~c=n_s^g\right). \qquad\textrm{(xiv)}
 ```
-2. Compute the modified gyrocenter ion density by solving its Helmholtz equation,
+for each species $s$. This is a linear problem separable by species and should not pose any problem to solve.
+
+##### Computing the modified potential $\hat\phi$ (easy)
+Once we have the charge density, we can compute the modified potential $\hat\phi$ by solving the Poisson equation (vi) for the potential $\hat\phi$,
 ```math
-    \bar n_i^g \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{i0}^2,~c=n_i^g\right).
-```
-3. Get the modified potential by solving the PFLRi QNE,
-```math
-    \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=\epsilon_0\rho_{i0}^2,~c=q_i \bar n_i^g - e n_e\right).
-```
-4. Retrieve the original electrostatic potential by evaluating,
-```math
-   \phi \leftarrow \frac{B^2}{m_i n_{i0}}\left(1 - \rho_{i0}^2 \nabla^2_\perp\right)\hat\phi.
-```
-5. Compute $\bar \phi$ from the potential $\phi$ as,
-```math
-    \bar \phi = \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{i0}^{2},~c=\phi\right).
-```
-which enters the Hamiltonian as the FLR corrected potential term, i.e.
-```math
-    H_s = \frac{1}{2} m_s v_\parallel^2 + \mu B + q_s \bar \phi.
+    \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=1,~c=\sum_s q_s \bar n_s^g \right). \qquad\textrm{(xv)}.
 ```
 
-#### Notes on current implementation (08/06/25)
-In the current state of Gkeyll, the field is computed at each RK stage from the densities using the updater defined as [[L247](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L247)]
-```c
-f->deflated_fem_poisson = gkyl_deflated_fem_poisson_new(app->grid, app->basis_on_dev, app->basis,
-    app->local, f->global_sub_range, f->epsilon, 0, f->info.poisson_bcs, f->info.bias_plane_list, app->use_gpu);
-```
-or using the `gkyl_fem_poisson_perp_new` function. Using this updater performs step 1 and 3 above but seems to **skip step 2**, assuming $\bar n_i^g = n_i^g$. This may not be a problem, but it could be added.
-At this stage (~3) we have
+##### Retrieving the original potential $\phi$ (harder)
+The original potential $\phi$ is related to the modified potential $\hat\phi$ through the equation (vii), which can be written as
 ```math
-    \phi = \texttt{solveHelmholtz}(0, \epsilon_0, q_i n_i^g - e n_e),
+    \hat\phi = \sum_s \frac{1}{\mathrm{A}_s}\phi, \qquad\textrm{(xvi)}
 ```
+where we introduced the operator
+```math
+    \mathrm{A}_s =  (a_{s} - b_{s} \nabla^2_\perp), \qquad\textrm{(xvii)}
+```
+with $a_{s} = B^2/m_sn_{s0}$ and $b_{s} = a_{s}\rho_{s0}^2  \left(= T_{s0}/q_s^2 n_{s0}\right)$.
+The issue here is that we have to deal with a sum of inverted operators, which is not straightforward.
+One way to proceed is to express the sum of the inverse following the identity
+$1/a + 1/b + 1/b = (bc + ac + ab)/abc$, which writes in general form as
+```math
+    \sum_s \frac{1}{a_s} = \frac{\sum_s\prod_{r\neq s} a_r}{\prod_s a_s}. \qquad\textrm{(xviii)}
+```
+We can now rewrite (xvi) as
+```math
+    \hat\phi = \frac{\sum_s \prod_{r\neq s} \mathrm{A}_r}{\prod_s \mathrm{A}_s} \phi. \qquad\textrm{(xix)},
+```
+which is equivalent to solve
+```math
+    \mathfrak{A} \phi = \mathfrak{B} \hat\phi, \qquad\textrm{(xx)}
+```
+where we defined the operators
+```math
+    \qquad \mathfrak{A} = \sum_s \prod_{r\neq s} \mathrm{A}_r,\quad \mathfrak{B} = \prod_s \mathrm{A}_s. \qquad\textrm{(xxi)}
+```
+I chose this scary fraktur font because the operators $\mathfrak{A}$ and $\mathfrak{B}$ may be difficult to compute, e.g. for three species the operators are of order $\nabla^4_\perp$ for $\mathfrak{A}$ and $\nabla^6_\perp$ for $\mathfrak{B}$.
+A strategy to solve this equation is to evaluate first $\mathfrak{B} \hat \phi$ and then invert $\mathfrak{A}$, which is a linear problem of the form
+```math
+    \mathcal{P}(\nabla_\perp^2) \phi = c, \qquad\textrm{(xxii)}
+```
+where $\mathcal{P}(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2(n_s-1)}_\perp$
 
-Next, the code uses an FLR operator, `flr_op`, defined as [[L439](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L439)]
-```c
-f->flr_op = gkyl_deflated_fem_poisson_new(app->grid, app->basis_on_dev, app->basis,
-    app->local, app->local, f->flr_rhoSq_sum, f->flr_kSq, flr_bc, NULL, app->use_gpu);
-```
-to solve a new Helmholtz problem with $a=-1$ [[L423](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L423)] and $b=\sum_s \rho_s^2$ [[L416](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L416)]. The `flr_op` updater is used line [[L616](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gk_field.c#L616)] solving the equation
+##### Computing the gyro-potential $\bar\phi$ (easy)
+Finally, we can compute the gyro-potential $\bar\phi$ by solving the Poisson equation (x), writing
 ```math
-    \left(1 - \sum_s \rho_s^2 \nabla_\perp^2\right) \varphi = \phi,
+    \phi = \sum_s \frac{1}{\mathrm{A}'_s}\bar\phi, \qquad\textrm{(xxiii)}
 ```
-for $\varphi$. It is unclear to me what $\varphi$ represents. I think we should instead perform step 4 above, i.e. evaluate
+with 
 ```math
-   \phi \leftarrow \frac{B^2}{m_i n_{i0}}\left(1 - \rho_{i0}^2 \nabla^2_\perp\right)\phi.
+    \mathrm{A}'_s =  (a_{s} - \frac{1}{2}b_{s} \nabla^2_\perp), \qquad\textrm{(xxiv)}
 ```
-to perform step 4 above.
-
-Finally, we should compute $\bar \phi$ using an updater similar to the one used for $\phi$ but with $a=-1$ and $b=\frac{1}{2}\rho_{i0}^2$, i.e.
-```c
-    f->flr_op = gkyl_deflated_fem_poisson_new(app->grid, app->basis_on_dev, app->basis,
-      app->local, app->local, 1, f->flr_kSq, flr_bc, NULL, app->use_gpu);
-```
-to solve the equation
+which yields
 ```math
-    \left(1 - \frac{1}{2}\rho_{i0}^2 \nabla_\perp^2\right) \bar \phi = \phi,
+    \mathfrak{B}' \bar\phi = \mathfrak{A}' \phi, \qquad\textrm{(xx)}
 ```
-for $\bar \phi$. Then this $\bar \phi$ should be used in the surface term computation [e.g. [L2508](https://github.com/ammarhakim/gkeyll/blob/94664d7f14a68f1f8721c03c34f334f9e10acb79/gyrokinetic/apps/gyrokinetic.c#L2507)], i.e.
-```c
-gkyl_dg_calc_gyrokinetic_vars_alpha_surf(s->calc_gk_vars, 
-    &app->local, &s->local, &s->local_ext, app->field->phi_smooth,
-    s->alpha_surf, s->sgn_alpha_surf, s->const_sgn_alpha);
+where we defined the operators
+```math
+    \qquad \mathfrak{A}' = \sum_s \prod_{r\neq s} \mathrm{A}'_r,\quad \mathfrak{B}' = \prod_s \mathrm{A}'_s. \qquad\textrm{(xxvi)}
 ```
-which can be done if `phi_smooth` contains the modified potential $\bar \phi$ instead of the original one $\phi$.
-This would perform step 5 above.
+This is again a linear problem of the form
+```math
+    \mathcal{P}'(\nabla_\perp^2) \bar\phi = c', \qquad\textrm{(xxvii)}
+```
+where $\mathcal{P}'(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2n_s}_\perp$.

@@ -1,4 +1,4 @@
-#### FLR effects using Padé approximants
+## FLR effects using Padé approximants
 It is possible to include ion FLR effects to a higher order by considering Padé approximations of the Bessel functions that acts as a coordinate transformation operator from the gyrocenter to the particle position.
 Gkeyll considers the finite Larmor radius (FLR) QNE as  [W. Dorland thesis eq. 2.4],
 ```math
@@ -46,7 +46,7 @@ where $\bar \phi$ is the modified potential defined by
     \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \frac{1}{2}\rho_{s0}^2 \nabla^2_\perp}\right]\bar\phi =\phi. \qquad\textrm{(x)}
 ```
 
-#### Strategies to solve the FLR QNE for $\bar\phi$
+### Strategies to solve the FLR QNE for $\bar\phi$
 Gkeyll has the infrastructure to solve the inhomogeneous Helmholtz equation for $\psi$,
 ```math
      [- a - b \nabla_\perp^2 ] \psi= c, \qquad\textrm{(xi)}
@@ -108,7 +108,7 @@ A strategy to solve this equation is to evaluate first $\mathfrak{B} \hat \phi$ 
 ```
 where $\mathcal{P}(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2(n_s-1)}_\perp$
 
-##### Computing the gyro-potential $\bar\phi$ (easy)
+##### Computing the gyro-potential $\bar\phi$ (harder)
 Finally, we can compute the gyro-potential $\bar\phi$ by solving the Poisson equation (x), writing
 ```math
     \phi = \sum_s \frac{1}{\mathrm{A}'_s}\bar\phi, \qquad\textrm{(xxiii)}

@@ -16,34 +16,33 @@ Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, we write the Padé approx
 ```
 The Padé version of the FLR QNE (i) reads,
 ```math
-    -\sum_s n_{s0}\frac{m_s}{B^2}\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\phi\right] = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2}\nabla \rho_s^2 \nabla_\perp} n_s^g\right], \qquad\textrm{(iv)}
+    -\sum_s n_{s0}\frac{m_s}{B^2}\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2} \rho_{s0}^2 \nabla^2_\perp} \right]n_s^g, \qquad\textrm{(iv)}
 ```
 where we used
 ```math
     \frac{q^2_s}{T_{s0}} \rho_{s0}^2 =\frac{q^2_s}{T_{s0}} \frac{v^2_{ts0}}{\Omega_{s0}^2} =\frac{q^2_s}{T_{s0}} \frac{T_{s0}}{m_s}\frac{m_s^2}{q_s^2B^2} =    \frac{m_s}{B^2}. \qquad\textrm{(v)}
 ```
-More compactly, the Padé FLRi QNE writes,
+More compactly, the Padé FLR QNE (iv) writes,
 ```math
-   -\nabla^2_\perp\hat\phi = \sum_i q_s \bar n_s^g, \qquad\textrm{(vi)}
+   -\nabla^2_\perp\hat\phi = \sum_s q_s \bar n_s^g, \qquad\textrm{(vi)}
 ```
 which is of the same form as the original QNE, but with a modified potential, $\hat\phi$, and gyrocenter density, $\bar n_s^g$. 
-[In the following we denote $\hat g := \Gamma_0 g$ and $\bar g := \Gamma_1 g$.]
-The modified potential is linked the original one through the equation,
-```math
-   \hat\phi = \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi. \qquad\textrm{(vii)}
-```
 The modified gyrocenter ion density is given by the solution of the Helmholtz equation,
 ```math
     \left(1 - \frac{1}{2}\rho_{s0}^2 \nabla_\perp^2\right)\bar n_s^g = n_s^g, \qquad\textrm{(viii)}
 ```
+The modified potential is linked to the original potential $\phi$ through the equation,
+```math
+   \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \hat\phi. \qquad\textrm{(vii)}
+```
 which is separable for each species.
 Finally, the Hamiltonian for the species $s$ reads,
 ```math
-    H_s = \frac{1}{2} m_s v_\parallel^2 + \mu B + q_s \bar \phi, \qquad\textrm{(ix)}
+    H_s = \frac{1}{2} m_s v_\parallel^2 + \mu B + q_s \bar \phi_s, \qquad\textrm{(ix)}
 ```
-where $\bar \phi$ is the modified potential defined by
+where $\bar \phi_s=\Gamma^s_1\phi$ is the modified potential, which can be obtained solving,
 ```math
-    \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \frac{1}{2}\rho_{s0}^2 \nabla^2_\perp}\right]\bar\phi =\phi. \qquad\textrm{(x)}
+    \left[1 - \frac{1}{2}\rho_{s0}^2 \nabla^2_\perp\right]\bar\phi_s =\phi. \qquad\textrm{(x)}
 ```
 
 ### Strategies to solve the FLR QNE for $\bar\phi$
@@ -67,13 +66,18 @@ Then, we can compute the modified gyrocenter ion density $\bar n_i^g$ by solving
 ```
 for each species $s$. This is a linear problem separable by species and should not pose any problem to solve.
 
-##### Computing the modified potential $\hat\phi$ (easy)
+##### Computing the modified potential $\hat\phi$
 Once we have the charge density, we can compute the modified potential $\hat\phi$ by solving the Poisson equation (vi) for the potential $\hat\phi$,
 ```math
     \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=1,~c=\sum_s q_s \bar n_s^g \right). \qquad\textrm{(xv)}.
 ```
 
-##### Retrieving the original potential $\phi$ (harder)
+##### Retrieving the original potential $\phi$
+*This part is tricky and may require some approximations depending on the number of species considered.*
+
+<details>
+<summary>General method: sum of inverted operators (hard)</summary>
+
 The original potential $\phi$ is related to the modified potential $\hat\phi$ through the equation (vii), which can be written as
 ```math
     \hat\phi = \sum_s \frac{1}{\mathrm{A}_s}\phi, \qquad\textrm{(xvi)}
@@ -101,32 +105,52 @@ where we defined the operators
 ```math
     \qquad \mathfrak{A} = \sum_s \prod_{r\neq s} \mathrm{A}_r,\quad \mathfrak{B} = \prod_s \mathrm{A}_s. \qquad\textrm{(xxi)}
 ```
-I chose this scary fraktur font because the operators $\mathfrak{A}$ and $\mathfrak{B}$ may be difficult to compute, e.g. for three species the operators are of order $\nabla^4_\perp$ for $\mathfrak{A}$ and $\nabla^6_\perp$ for $\mathfrak{B}$.
-A strategy to solve this equation is to evaluate first $\mathfrak{B} \hat \phi$ and then invert $\mathfrak{A}$, which is a linear problem of the form
+The operators $\mathfrak{A}$ and $\mathfrak{B}$ may be difficult to compute, e.g. for three species the operators are of order $\nabla^4_\perp$ for $\mathfrak{A}$ and $\nabla^6_\perp$ for $\mathfrak{B}$. A brute force strategy to solve this equation is to evaluate first $\mathfrak{B} \hat \phi$ and then invert $\mathfrak{A}$, which is a linear problem of the form
 ```math
     \mathcal{P}(\nabla_\perp^2) \phi = c, \qquad\textrm{(xxii)}
 ```
-where $\mathcal{P}(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2(n_s-1)}_\perp$
+where $\mathcal{P}(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2(N_s-1)}_\perp$. We don't want to do that.
+</details>
 
-##### Computing the gyro-potential $\bar\phi$ (harder)
-Finally, we can compute the gyro-potential $\bar\phi$ by solving the Poisson equation (x), writing
+The problem is much more affordable if we assume that all ions have similar mass and temperature, and neglect the electron contribution, we have $\mathrm{A}_s = \mathrm{A}_i$ for all ions and $\mathrm{A}_e \approx a_e\ll A_i$, which reduces the problem to
 ```math
-    \phi = \sum_s \frac{1}{\mathrm{A}'_s}\bar\phi, \qquad\textrm{(xxiii)}
+    \hat\phi \approx \frac{N_i}{\mathrm{A}_i}\phi, \qquad\textrm{(xxiii)},
 ```
-with 
+with $N_i=N_s-1$ the number of ion species.
+We can then retrieve the original potential $\phi$ by applying the operator $\mathrm{A}_i/N_i$ to $\hat\phi$,
 ```math
-    \mathrm{A}'_s =  (a_{s} - \frac{1}{2}b_{s} \nabla^2_\perp), \qquad\textrm{(xxiv)}
+     \phi\approx \frac{B^2}{N_in_{i0}m_i}(1-\rho_i^2\nabla_\perp^2)\hat\phi. \qquad\textrm{(xxiv)}
 ```
-which yields
+Note the division by the number of ion species $N_i$ here.
+
+##### Computing the gyro-potential $\bar\phi_s$ (easy)
+Finally, we can compute the gyro-potentials $\bar\phi_s$ by solving the Poisson equation (x),
 ```math
-    \mathfrak{B}' \bar\phi = \mathfrak{A}' \phi, \qquad\textrm{(xx)}
+    \bar\phi_s \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{s0}^2,~c=\phi\right). \qquad\textrm{(xxv)}
 ```
-where we defined the operators
+
+### Summary of the algorithm
+1. Compute the gyrocenter densities $n_s^g$ from the distribution functions $f_s$ using (xiii).
 ```math
-    \qquad \mathfrak{A}' = \sum_s \prod_{r\neq s} \mathrm{A}'_r,\quad \mathfrak{B}' = \prod_s \mathrm{A}'_s. \qquad\textrm{(xxvi)}
+    n_s^g \leftarrow \int dv^3 J f_s
 ```
-This is again a linear problem of the form
+2. Compute the modified gyrocenter densities $\bar n_s^g$ by solving the Helmholtz equation (xiv).
 ```math
-    \mathcal{P}'(\nabla_\perp^2) \bar\phi = c', \qquad\textrm{(xxvii)}
+n_s^g \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{s0}^2,~c=n_s^g\right)
 ```
-where $\mathcal{P}'(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2n_s}_\perp$.
+3. Compute the modified potential $\hat\phi$ by solving the Poisson equation (xv).
+```math
+    \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=1,~c=\sum_s q_s \bar n_s^g \right)
+```
+4. Compute the original potential $\phi$ assuming similar ions and neglecting electrons by applying a diffusion operator (xxiv).
+```math
+    \phi \leftarrow \frac{B^2}{N_im_in_{s0}}\times\left(\hat\phi-\rho_i^2\nabla_\perp^2\hat\phi\right)
+```
+5. Update the Hamiltonian using the gyro-potential $\phi_s$ obtained by solving the Helmhotlz equation (xxv).
+```math
+    \bar\phi_s \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{s0}^2,~c=\phi\right)
+```
+
+### Implementation in Gkeyll
+The current implementation of the QNE (i) in Gkeyll assumes $\Gamma^s_1=1$ and $1-\Gamma^s_0 = -\rho_{s0}^2 \nabla^2_\perp$.
+The required infrastructure to solve the Helmholtz equation is already implemented in Gkeyll and can be reused to implement the Padé FLR QNE (iv).

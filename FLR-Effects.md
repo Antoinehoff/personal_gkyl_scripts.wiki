@@ -16,11 +16,11 @@ Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, we write the Padé approx
 ```
 The Padé version of the FLR QNE (i) reads,
 ```math
-    -\sum_s n_{s0}\frac{m_s}{B^2}\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2} \rho_{s0}^2 \nabla^2_\perp} \right]n_s^g, \qquad\textrm{(iv)}
+    -\sum_s \epsilon_{0s}\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2} \rho_{s0}^2 \nabla^2_\perp} \right]n_s^g, \qquad\textrm{(iv)}
 ```
 where we used
 ```math
-    \frac{q^2_s}{T_{s0}} \rho_{s0}^2 =\frac{q^2_s}{T_{s0}} \frac{v^2_{ts0}}{\Omega_{s0}^2} =\frac{q^2_s}{T_{s0}} \frac{T_{s0}}{m_s}\frac{m_s^2}{q_s^2B^2} =    \frac{m_s}{B^2}. \qquad\textrm{(v)}
+    \frac{q^2_s}{T_{s0}} \rho_{s0}^2 =\frac{q^2_s}{T_{s0}} \frac{v^2_{ts0}}{\Omega_{s0}^2} =\frac{q^2_s}{T_{s0}} \frac{T_{s0}}{m_s}\frac{m_s^2}{q_s^2B^2} =    \frac{m_s}{B^2} = \frac{\epsilon_{0s}}{n_{s0}}. \qquad\textrm{(v)}
 ```
 More compactly, the Padé FLR QNE (iv) writes,
 ```math
@@ -33,7 +33,7 @@ The modified gyrocenter ion density is given by the solution of the Helmholtz eq
 ```
 The modified potential is linked to the original potential $\phi$ through the equation,
 ```math
-   \sum_s n_{s0}\frac{m_s}{B^2}\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \hat\phi. \qquad\textrm{(vii)}
+   \sum_s \epsilon_{0s}\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \hat\phi. \qquad\textrm{(vii)}
 ```
 which is separable for each species.
 Finally, the Hamiltonian for the species $s$ reads,
@@ -112,7 +112,7 @@ The operators $\mathfrak{A}$ and $\mathfrak{B}$ may be difficult to compute, e.g
 where $\mathcal{P}(\nabla_\perp^2)$ is a polynomial of the Laplacian operator of order $\nabla^{2(N_s-1)}_\perp$. We don't want to do that.
 </details>
 
-The problem is much more affordable if we assume that all ions have similar mass and temperature, and neglect the electron contribution, we have $\mathrm{A}_s = \mathrm{A}_i$ for all ions and $\mathrm{A}_e \approx a_e\ll A_i$, which reduces the problem to
+The problem is much more affordable if we assume that all ions have similar mass and temperature, and neglect the electron contribution, we have $\mathrm{A}_s = \mathrm{A}_i$ and the same $\epsilon_{0i}$ for all ions, and $\mathrm{A}_e \approx a_e\ll A_i$, which reduces the problem to
 ```math
     \hat\phi \approx \frac{N_i}{\mathrm{A}_i}\phi, \qquad\textrm{(xxiii)},
 ```
@@ -138,13 +138,14 @@ Finally, we can compute the gyro-potentials $\bar\phi_s$ by solving the Poisson 
 ```math
 n_s^g \leftarrow \texttt{solveHelmholtz}\left(a=-1,~b=\frac{1}{2}\rho_{s0}^2,~c=n_s^g\right)
 ```
-3. Compute the modified potential $\hat\phi$ by solving the Poisson equation (xv).
+3. Compute the modified potential $\hat\phi$ by solving the Poisson equation (xv). Note that here we do not neglect the electron contribution to the polarization density (this is how Gkeyll does for now).
+Note: one could set $b=1$ and put a more accurate $\epsilon_{0s}$ factor in the next step.
 ```math
-    \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=1,~c=\sum_s q_s \bar n_s^g \right)
+    \hat\phi \leftarrow \texttt{solveHelmholtz}\left(a=0,~b=\sum_s\epsilon_{0s},~c=\sum_s q_s \bar n_s^g \right)
 ```
-4. Compute the original potential $\phi$ assuming similar ions and neglecting electrons by applying a diffusion operator (xxiv).
+4. Compute the original potential $\phi$ assuming similar ions and neglecting electrons by applying a diffusion operator (xxiv). We divide by the number of ions to compensate for the sum of polarization density that are assumed similar.
 ```math
-    \phi \leftarrow \frac{B^2}{N_im_in_{s0}}\times\left(\hat\phi-\rho_i^2\nabla_\perp^2\hat\phi\right)
+    \phi \leftarrow \frac{1}{N_i}\times\left(\hat\phi-\rho_i^2\nabla_\perp^2\hat\phi\right)
 ```
 5. Update the Hamiltonian using the gyro-potential $\phi_s$ obtained by solving the Helmhotlz equation (xxv).
 ```math

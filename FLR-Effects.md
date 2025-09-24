@@ -4,11 +4,11 @@ Gkeyll considers the finite Larmor radius (FLR) QNE as  [W. Dorland thesis eq. 2
 ```math
    \sum_sq_sn_{s0} (1-\Gamma^s_0) \frac{q_s\phi}{T_s} = \sum_s q_s \Gamma^s_1n_s^g. \qquad\textrm{(i)}
 ```
-We can neglect FLR effects ($k_\perp \rho_e\ll 1$) but Gkeyll aims to treat every species in the same manner.
+We can neglect electron FLR effects ($k_\perp \rho_e\ll 1$) but Gkeyll aims to treat every species in the same manner.
 However we assume background values for density and temperature appearing in (i) such that they commute with the operator $\nabla_\perp$.
 We consider now the two Padé approximants for the FLR operators,
 ```math
-    \Gamma^s_0 = \frac{1}{1 - \nabla \rho_s^2 \nabla_\perp}, \quad \Gamma^s_1 = \frac{1}{1 - \frac{1}{2}\nabla \rho_s^2 \nabla_\perp}. \qquad\textrm{(ii)}
+    \Gamma^s_0 = \frac{1}{1 - \rho_s^2 \nabla^2_\perp}, \quad \Gamma^s_1 = \frac{1}{1 - \frac{1}{2}\rho_s^2 \nabla^2_\perp}. \qquad\textrm{(ii)}
 ```
 Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, we write the Padé approximants as,
 ```math
@@ -16,7 +16,7 @@ Assuming a constant Larmor radius, $\rho_i=\rho_{i0}$, we write the Padé approx
 ```
 The Padé version of the FLR QNE (i) reads,
 ```math
-    -\sum_s \epsilon_{0s}\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2} \rho_{s0}^2 \nabla^2_\perp} \right]n_s^g, \qquad\textrm{(iv)}
+    -\sum_s \epsilon_{0s} \rho_s^2\nabla^2_\perp\left[\frac{1}{1 - \rho_{s0}^2 \nabla^2_\perp}\right]\phi = \sum_s q_s \left[\frac{1}{1 - \frac{1}{2} \rho_{s0}^2 \nabla^2_\perp} \right]n_s^g, \qquad\textrm{(iv)}
 ```
 where we used
 ```math
@@ -155,3 +155,78 @@ Note: one could set $b=1$ and put a more accurate $\epsilon_{0s}$ factor in the 
 ### Implementation in Gkeyll
 The current implementation of the QNE (i) in Gkeyll assumes $\Gamma^s_1=1$ and $1-\Gamma^s_0 = -\rho_{s0}^2 \nabla^2_\perp$.
 The required infrastructure to solve the Helmholtz equation is already implemented in Gkeyll and can be reused to implement the Padé FLR QNE (iv).
+
+### Discrete conservation
+Following the conservation analysis of [Francisquez et al. 2025](https://arxiv.org/pdf/2505.10754) (Section 3.1.2), we evaluate the conservation properties of the FLR Padé model presented above.
+#### Particle conservation
+The particle conservation is trivial since the proof does not require an explicit expression of the Hamiltonian (see Eq. 86-88 in [Francisquez et al. 2025](https://arxiv.org/pdf/2505.10754)).
+
+#### Energy conservation
+The discrete energy of the system is expressed as $E=E_H-E_\phi$ ([Francisquez et al. 2025](https://arxiv.org/pdf/2505.10754), Eq. 89), where the particle energy,
+```math
+E_H = \sum_s \frac{2\pi}{m_s}\int_\Omega \textrm d^3x\, \textrm d\eta\, \textrm d\kappa\, H_s F_s,\quad\textrm{(xxvi)}
+```
+and the field energy,
+```math
+E_\phi = \int_{\Omega_x} \textrm d^3x \,J_x \frac{\epsilon_\perp}{2} |\nabla_\perp \phi|^2, \quad\textrm{(xxvii)}
+```
+are expressed in terms of the gyrokinetic phase space coordinates $\bm x, \eta, \kappa$ (with Jacobian $J_v=2\pi/m_s$), the phase space domain $\Omega$, the configuration space domain $\Omega_x$, the Jacobian of the configuration space $J_x$, and the permittivity $\epsilon$.
+
+The time rate of change of the total energy is expressed as
+```math
+\frac{\partial E}{\partial t} = \sum_s \frac{2\pi}{m_s}\int_\Omega \textrm d^3x\, \textrm d\eta\, \textrm d\kappa\, H_s \frac{\partial F_s}{\partial t} + \sum_s \frac{2\pi}{m_s}\int_\Omega \textrm d^3x\, \textrm d\eta\, \textrm d\kappa\, \frac{\partial H_s}{\partial t} F_s \\
+- \int_{\Omega_x} \textrm d^3x\, \epsilon_\perp (\nabla_\perp \phi) \cdot \frac{\partial}{\partial t}\nabla_\perp \phi, \quad\text{(xxviii)}
+```
+which can be regrouped in the energy change due to particle motion (first RHS term in xxviii), and the energy exchange between particles and field (second and third RHS terms in xxviii).
+The proof of conservation of the particle energy (first RHS term in xxviii) is independent of the Hamiltonian expression and remains valid here (see Eq. 93-94 in [Francisquez et al. 2025](https://arxiv.org/pdf/2505.10754)). The conservation of the particle-field interaction term needs to be re-evaluated.
+Using the Hamiltonian expression (ix), we can write the time rate of change of the Hamiltonian as
+```math
+\frac{\partial H_s}{\partial t} = q_s \frac{\partial}{\partial t}\mathcal{P}(\Gamma_{1s}\phi), \quad\textrm{(xxix)}
+```
+where we introduced the smoothing operator $\mathcal{P}$, present in the Gkeyll implementation to ensure continuity of $\phi$. We can now develop
+```math
+\sum_s\frac{2\pi}{m_s}\int_\Omega \textrm d^3x\, \textrm d\eta\, \textrm d\kappa\, \frac{\partial H_s}{\partial t} F_s = \sum_s \int_{\Omega_x} \textrm d^3x\,q_s \frac{\partial}{\partial t}\mathcal{P}(\Gamma_{1s}\phi) n_s = \sum_s \int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \mathcal{P}(\sum_s\Gamma_{1s}\rho_s), \quad\text{(xxx)}
+```
+where $\rho_s$ is the charge density, and the self-adjoint properties of $\mathcal P$ and $\Gamma_{1s}$ are used.
+The last term of Eq. (xxviii) can be integrated by parts to yield,
+```math
+\int_{\Omega_x} \textrm d^3x\, \epsilon_\perp (\nabla_\perp \phi) \cdot \frac{\partial}{\partial t}\nabla_\perp \phi = -\int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \nabla_\perp \cdot (\epsilon_\perp \nabla_\perp \phi). \quad\text{(xxxi)}
+```
+We now write the FLR Padé QNE in the weak form, **assuming similar ions** ($\Gamma_{0s}=\Gamma_{0i}/N_i$),
+```math
+\int_{\Omega_x} \textrm d^3x\, \psi \nabla_\perp \cdot (\epsilon_\perp \nabla_\perp \Gamma_0\phi) = -\int_{\Omega_x} \textrm d^3x\, \psi \mathcal{P}(\sum_s\Gamma_{1s}\rho_s), \quad\text{(xxxii)}
+```
+and set $\psi=\Gamma_0^{-1}\partial_t\phi$ to obtain
+```math
+\int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \nabla_\perp \cdot (\epsilon_\perp \nabla_\perp \phi) = -\int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \Gamma_0^{-1} \mathcal{P}(\sum_s\Gamma_{1s}\rho_s), \quad\text{(xxxiii)}
+```
+where we used the self-adjoint property of $\Gamma_0^{-1}$. Consequently, Eq. (xxxi) becomes
+```math
+\int_{\Omega_x} \textrm d^3x\, \epsilon_\perp (\nabla_\perp \phi) \cdot \frac{\partial}{\partial t}\nabla_\perp \phi = \int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \mathcal{P}(\sum_s\Gamma_{1s}\rho_s) + \int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \rho_i^2\nabla_\perp^2 \mathcal{P}(\sum_s\Gamma_{1s}\rho_s). \quad\text{(xxxiv)}
+```
+Combining the terms together we get
+```math
+\dot E = \int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \rho_i^2\nabla_\perp^2 \mathcal{P}(\sum_s\Gamma_{1s}\rho_s), \quad\text{(xxxv)}
+```
+or, without developing the $\Gamma_0^{-1}$ operator,
+```math
+\dot E = \int_{\Omega_x} \textrm d^3x\, \frac{\partial \phi}{\partial t} \left(1-\Gamma_0^{-1}\right) \mathcal{P}(\sum_s\Gamma_{1s}\rho_s). \quad\text{(xxxvi)}
+```
+
+### Notes
+#### Self-adjointness of Padé operators
+We show here that the Padé operators $\Gamma_0$ and $\Gamma_1$ are self adjoint. In 1D, Given two functions $f(x),g(x)$ that vanishes at the boundaries, we introduce first $h_f = \Gamma_0f$ and $h_g = \Gamma_0g$, the solution to the Sturm-Liouville problem associated to $\Gamma_0^{-1}=(1-\rho_s^2\partial_x^2)$, which is obviously self-adjoint (sum of two self-adjoints operators).
+We now develop,
+```math
+\int \text dx\, \Gamma_0f g = \int \text dx\, h_f \Gamma_0^{-1}h_g = \int \text dx\,\Gamma_0^{-1} h_f  h_g =\int \text dx\, f \Gamma_0 g,
+```
+which proves that $\Gamma_0$ is self-adjoint. The same proof holds for $\Gamma_1$. Actually, this shows that if an operator is self-adjoint and invertible, its inverse is also self-adjoint. The generalization to higher dimensions is straightforward. Finally, we note that this results also holds if $\rho_s^2=\rho_s^2(x)$.
+
+### Notes
+#### Self-adjointness of Padé operators
+We show here that the Padé operators $\Gamma_0$ and $\Gamma_1$ are self adjoint. In 1D, Given two functions $f(x),g(x)$ that vanishes at the boundaries, we introduce first $h_f = \Gamma_0f$ and $h_g = \Gamma_0g$, the solution to the Sturm-Liouville problem associated to $\Gamma_0^{-1}=(1-\rho_s^2\partial_x^2)$, which is obviously self-adjoint (sum of two self-adjoints operators).
+We now develop,
+```math
+\int \text dx\, \Gamma_0f g = \int \text dx\, h_f \Gamma_0^{-1}h_g = \int \text dx\,\Gamma_0^{-1} h_f  h_g =\int \text dx\, f \Gamma_0 g,
+```
+which proves that $\Gamma_0$ is self-adjoint. The same proof holds for $\Gamma_1$. Actually, this shows that if an operator is self-adjoint and invertible, its inverse is also self-adjoint. The generalization to higher dimensions is straightforward. Finally, we note that this results also holds if $\rho_s^2=\rho_s^2(x)$.

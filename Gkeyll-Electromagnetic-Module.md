@@ -1,63 +1,57 @@
-# Gkeyll Electromagnetic Module
+The electromagnetic (EM) module in `gkylzero` extends the electrostatic gyrokinetic model by including perpendicular magnetic field fluctuations through the parallel component of the magnetic vector potential, $A_\parallel$.
 
-This page describes the implementation of electromagnetic effects in Gkeyll through the integration of magnetic vector potential fluctuations in the gyrokinetic equations.
+#### Electromagnetic Gyrokinetic Equation
 
-## Overview
-
-The electromagnetic (EM) module in `gkylzero` extends the electrostatic gyrokinetic model by including perpendicular magnetic field fluctuations through the parallel component of the magnetic vector potential, A_∥.
-
-## Electromagnetic Gyrokinetic Equation
-
-Following Noah Mandel's thesis, the EM gyrokinetic equation is:
+Following Noah Mandell's thesis, the EM gyrokinetic equation writes in conservative form,
 
 ```math
-∂(Jf_s)/∂t + ∇·(Ṙ Jf_s) + ∂(v̇_∥ Jf_s)/∂v_∥ - ∂((q_s/m_s)Ȧ_∥ Jf_s)/∂v_∥ = J(C_s + S)
+\frac{\partial}{\partial t}(J f_s)
++ \nabla\!\cdot\!\big(\dot{\mathbf R}\, J f_s\big)
++ \frac{\partial }{\partial v_\parallel}\big(\dot v_\parallel J f_s\big)
+- \frac{\partial }{\partial v_\parallel}\big( \tfrac{q_s}{m_s}\dot A_\parallel\, J f_s \big)
+= J (C_s + S),
 ```
 
 Where:
-- **f_s**: Distribution function of species s
-- **q_s, m_s**: Charge and mass of species s
-- **J**: Gyrocenter Jacobian
-- **Ṙ**: Advection velocity
-- **v̇_∥**: Parallel acceleration
-- **C_s**: Collision operator
-- **S**: Source terms
+- $f_s$: Distribution function of species s
+- $q_s$, $m_s$: Charge and mass of species s
+- $J$: Gyrocenter Jacobian
+- $\dot R$: Advection velocity
+- $\dot v_\parallel$: Parallel acceleration
+- $C_s$: Collision operator
+- $S$: Source terms
 
-## Field Equations
+#### Field Equations
 
-### Ampère's Law (Parallel Component)
+###### Quasineutrality Equation
 
 ```math
--∇_⊥² A_∥ = μ₀ Σ_s q_s ∫ dv³ v_∥ Jf_s
+-\nabla\!\cdot\!\big(\sum_s\frac{m_sn_{s0}^2}{B^2}\nabla_\perp \phi\big) = \sum_s q_s \int d^3v\, Jf_s
 ```
+Where $n_{s0}$ is the background density and $B$ is the magnetic field strength.
 
+###### Ampère's Law (Parallel Component)
+
+```math
+-\nabla_\perp^2 A_\parallel = \mu_0 \sum_s q_s \int d^3v\, v_\parallel Jf_s
+```
 Where μ₀ is the magnetic permeability.
 
-### Ohm's Law (Time Evolution)
+###### Ohm's Law (Time Evolution)
 
 ```math
--∇_⊥² Ȧ_∥ = μ₀ Σ_s q_s ∫ dv³ v_∥ ∂(Jf_s)/∂t
+-\nabla_\perp^2 \dot A_\parallel = \mu_0 \sum_s q_s \int d^3v\, v_\parallel \frac{\partial (J f_s)}{\partial t}
 ```
 
-### Combined Evolution Equation
+###### Combined Evolution Equation
 
-Substituting the gyrokinetic equation into Ohm's law:
+Substituting the gyrokinetic equation into Ohm's law,
 
 ```math
-(-∇_⊥² + μ₀ Σ_s (q_s²/m_s)n_s) Ȧ_∥ = μ₀ Σ_s q_s [-∇·(Ṙ u_∥s) + a_∥s + a_∥Cs]
+(-\nabla_\perp^2 + \mu_0 \sum_s \frac{q_s^2}{m_s} n_s) \dot A_\parallel = \mu_0 \sum_s q_s \int v_\parallel \mathcal{\dot F}d^3 v
 ```
 
-Where:
-- $u_∥s = ∫ dv_∥ v_∥ Jf_s$: Parallel fluid velocity
-- $a_∥s = ∫ dv_∥ v̇_∥ Jf_s$: Parallel acceleration moment
-- $a_∥Cs = ∫ dv_∥ J(C_s + S)$: Collision and source contributions
-
----
-
-### Navigation
-
-[Home](Home.md) | [Finite Width Limiter](Finite-Width-Limiter.md) | [Small Derivations](Small-Derivations.md)
-
----
-
-*Part of the [Gkeyll Theory and Analysis](Home.md) documentation*
+Where $\mathcal{\dot F}$ represents the evolution terms --- i.e. the characteristics, sources and collision terms --- of the electrostatic GK equation.
+```math
+\mathcal{\dot F} = \frac{\partial}{\partial t}(J f_s) + \frac{\partial }{\partial v_\parallel}\big( \tfrac{q_s}{m_s}\dot A_\parallel\, J f_s \big),
+```

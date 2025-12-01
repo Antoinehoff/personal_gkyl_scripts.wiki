@@ -5,7 +5,7 @@ Standard magnetic safety factor models present challenges for realistic plasma s
 1.  **Quadratic profiles are insufficient:** As shown in the TCV case below, analytical quadratic profiles often fail to match the high magnetic shear observed in the scrape-off layer (SOL).
 2.  **Simple cubic fits are not robust:** A direct cubic polynomial fit to experimental data can be unreliable. It may behave erratically when evaluated outside its original fitting interval, making it unsuitable for geometry scans where the radial range can vary significantly.
 
-<img width="625" height="299" alt="image" src="https://github.com/user-attachments/assets/00da50f4-b08b-4b9e-9bdb-7d893277bfad" />
+<img width="609" height="299" alt="image" src="https://github.com/user-attachments/assets/d148a96e-2467-4195-aab2-a340f62d9432" />
 
 The following sections analyze the limitations of the quadratic model and develop a new cubic analytical q-profile that addresses these issues by providing the necessary flexibility in the edge shear while remaining robust across different geometries.
 

@@ -47,21 +47,14 @@ q(\rho) = c_3 \rho^3 + c_2 \rho^2 + c_1 \rho + c_0,
 ```
 the normalized magnetic shear is given by
 ```math
-\hat s(r) = \frac{r}{q} \frac{dq}{dr} = \frac{r}{c_3 r^3 + c_2 r^2 + c_1 r + c_0} (3 c_3 r^2 + 2 c_2 r + c_1).
+\hat s(\rho) = \frac{\rho}{q} \frac{dq}{d\rho} = \frac{\rho}{c_3 \rho^3 + c_2 \rho^2 + c_1 \rho + c_0} (3 c_3 \rho^2 + 2 c_2 \rho + c_1).
 ```
 Applying the boundary conditions, we find
 - From condition 1: $c_0 = q_{axis}$,
 - From condition 3: $c_1 = 0$,
-- From condition 2: $c_2 a^2 + c_3 a^3 = q_{lcfs} - q_{axis} =: \Delta q$ [A],
-- From condition 4: $3 c_3 a^2 + 2 c_2 a - \hat s_{lcfs} q_{lcfs} = 0$ [B].
+- From condition 2: $c_2 + c_3 = q_{lcfs} - q_{axis}$ [A],
+- From condition 4: $3 c_3 + 2 c_2 - \hat s_{lcfs} q_{lcfs} = 0$ [B].
 Solving the system of equations [A] and [B], we find
-```math
-c_2 = \frac{3 (q_{lcfs} - q_{axis}) - a \hat s_{lcfs} q_{lcfs}}{a^2},
-```
-```math
-c_3 = \frac{a \hat s_{lcfs} q_{lcfs} - 2 (q_{lcfs} - q_{axis})}{a^3}.
-```
-Thus, the cubic q profile is given by
 ```math
 q(\rho) = \left[\alpha - 2 \Delta q\right] \rho^3 + \left[3 \Delta q - \alpha\right] \rho^2 + q_{axis},
 ```
@@ -72,11 +65,13 @@ and the shear
 where $\Delta q = q_{lcfs} - q_{axis}$, $\alpha = \hat s_{lcfs} q_{lcfs}$, and $\rho = r/a$ is the normalized minor radius.
 ##### Properties and limitations
 This cubic model allows for a higher shear at the boundary but has two limitations.
-First the shear is negative in a region close to the axis as soon as we impose $\hat s_{lcfs} > 3$. This is seen by looking for the roots of the shear expression, which are given by $\rho=0$ and
+First, the shear value is not bounded anymore but will always converge towards 3 for $\rho \to \infty$ and 0 for $\rho \to 0$.
+Second, a negative shear value region can emerge close to the axis as soon as we impose $\hat s_{lcfs} > 3$. This is seen by looking for the roots of the shear expression, which are given by $\rho=0$ and
 ```math
 \rho_1 = \frac{2\alpha - 6 \Delta q}{3 \alpha - 6 \Delta q}.
 ```
-This root can be avoided only if $\rho_1 \leq 0$, which gives the condition
+This root can be avoided if $\rho_1 \leq 0$ which gives $\alpha \geq 3\Delta q$ and $\alpha \leq 2\Delta q$.
+The condition for non-negative shear for $\rho \in [0,1]$ is thus
 ```math
 2\Delta q \leq \alpha \leq 3\Delta q,
 ```

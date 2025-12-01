@@ -1,5 +1,7 @@
 ## Solving for a cubic q profile
-We want here to derive an analytical expression for a cubic q profile that matches given boundary conditions.
+We want here to derive an analytical expression for a cubic q profile that matches given boundary conditions. Below is an example of a cubic q-profile that fits a TCV NT discharge and a comparison to tuned analytical quadratic and cubic q-profile.
+<img width="625" height="299" alt="image" src="https://github.com/user-attachments/assets/00da50f4-b08b-4b9e-9bdb-7d893277bfad" />
+
 
 ##### Example quadratic derivation
 The quadratic case is obtain by solving for a parabola that matches the following boundary conditions:

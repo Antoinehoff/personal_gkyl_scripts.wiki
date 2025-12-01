@@ -1,7 +1,13 @@
-We want here to derive an analytical expression for a cubic q profile that matches given boundary conditions and behaves well under a large variety of geometry. Below is an example of a cubic q-profile that fits a TCV NT discharge and a comparison to tuned analytical quadratic and cubic q-profile.
+This document outlines the derivation of a robust, analytical cubic q-profile suitable for a wide range of tokamak geometries.
+
+#### Motivation & Problem
+Standard magnetic safety factor models present challenges for realistic plasma simulations:
+1.  **Quadratic profiles are insufficient:** As shown in the TCV case below, analytical quadratic profiles often fail to match the high magnetic shear observed in the scrape-off layer (SOL).
+2.  **Simple cubic fits are not robust:** A direct cubic polynomial fit to experimental data can be unreliable. It may behave erratically when evaluated outside its original fitting interval, making it unsuitable for geometry scans where the radial range can vary significantly.
+
 <img width="625" height="299" alt="image" src="https://github.com/user-attachments/assets/00da50f4-b08b-4b9e-9bdb-7d893277bfad" />
-The TCV profile is obtained through a cubic polynomial fit of an experimental reconstructed q-profile in a given radial interval. The fit displays an erratic behavior when evaluated outside this interval which makes it unusable in geometry scans as the radial range will change significantly when adjusting geometry parameters.
-Additionally we see that the analytical quadratic profile is not able to match the SOL safety factor neither the shear. In the following we analyze the reason why the quadratic profile is underperforming and we develop a cubic analytical q-profile model which must be robust for geometry scan and able to increase significantly the shear in the SOL.
+
+The following sections analyze the limitations of the quadratic model and develop a new cubic analytical q-profile that addresses these issues by providing the necessary flexibility in the edge shear while remaining robust across different geometries.
 
 ##### Example quadratic derivation
 The quadratic case is obtain by solving for a parabola that matches the following boundary conditions:

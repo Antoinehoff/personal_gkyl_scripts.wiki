@@ -91,3 +91,23 @@ We can manipulate this expression to have a condition on the normalized shear at
 We can plot to visualize the allowed range for $\hat s_{lcfs}$ given specific values of $q_{axis}$ (usually close to 1) and $q_{lcfs}$
 <img width="393" height="265" alt="Screenshot 2025-12-01 at 10 34 07 AM" src="https://github.com/user-attachments/assets/497de739-99cc-4289-acf7-9132a97a7d97" />
 We note that this region is not sensitive to $q_{axis}$ close to 1.
+
+<details>
+<summary>Mathematica code</summary>
+
+```mathematica
+Manipulate[
+  RegionPlot[
+    {2 (1 - qaxis/qlcfs) <= slcfs <= 3 (1 - qaxis/qlcfs), qlcfs > qaxis},
+    {qlcfs, qaxis, 10},
+    {slcfs, 0, 3},
+    FrameLabel -> {"q_lcfs", "s_lcfs"},
+    PlotLabel -> "Allowed region for s_lcfs with no negative shear",
+    PlotLegends -> {"No negative shear"}
+  ],
+  {{qaxis, 1.1, "q_axis"}, 1.01, 1.2, 0.01, Appearance -> "Labeled"}
+]
+```
+
+</details>
+

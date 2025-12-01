@@ -7,6 +7,8 @@ Standard magnetic safety factor models present challenges for realistic plasma s
 
 <img width="609" height="299" alt="image" src="https://github.com/user-attachments/assets/d148a96e-2467-4195-aab2-a340f62d9432" />
 
+_This plot illustrates the limitations of the quadratic model in capturing the high magnetic shear in the scrape-off layer (SOL). The solid lines represent the interval between the magnetic axis and the vessel wall in a NT TCV discharge. The blue line is the fit to the experimental q-profile obtained in a sub region of the domain (1<R<1.2). The orange line is a analytical quadratic profile imposing $q_{axis}=1$, $\hat s_{axis}=0$ and $q_{lcfs}= q^{exp}_{lcfs}$. the green line is an analytical cubic profile imposing $q_{axis}=1$, $\hat s_{axis}=0$ and $q_{lcfs}= q^{exp}_{lcfs}$ and $\hat s_{lcfs}= \hat s^{exp}_{lcfs}$._
+
 The following sections analyze the limitations of the quadratic model and develop a new cubic analytical q-profile that addresses these issues by providing the necessary flexibility in the edge shear while remaining robust across different geometries.
 
 ##### Example quadratic derivation

@@ -78,5 +78,14 @@ First the shear is negative in a region close to the axis as soon as we impose $
 ```
 This root can be avoided only if $\rho_1 \leq 0$, which gives the condition
 ```math
+2\Delta q \leq \alpha \leq 3\Delta q,
+```
+which also writes as
+```math
 \frac{1}{3} \hat s_{lcfs} \leq 1 - \frac{q_{axis}}{q_{lcfs}} \leq \frac{1}{2} \hat s_{lcfs}.
 ```
+We can manipulate this expression to have a condition on the normalized shear at LCFS:
+```math
+\frac{2\Delta q}{q_{lcfs}} \leq \hat s_{lcfs} \leq \frac{3\Delta q}{q_{lcfs}}.
+```
+We can plot to visualize the allowed range for $\hat s_{lcfs}$ given specific values of $q_{axis}$ (usually close to 1) and $q_{lcfs}$

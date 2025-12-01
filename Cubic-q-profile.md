@@ -89,3 +89,5 @@ We can manipulate this expression to have a condition on the normalized shear at
 \frac{2\Delta q}{q_{lcfs}} \leq \hat s_{lcfs} \leq \frac{3\Delta q}{q_{lcfs}}.
 ```
 We can plot to visualize the allowed range for $\hat s_{lcfs}$ given specific values of $q_{axis}$ (usually close to 1) and $q_{lcfs}$
+<img width="393" height="265" alt="Screenshot 2025-12-01 at 10 34 07 AM" src="https://github.com/user-attachments/assets/497de739-99cc-4289-acf7-9132a97a7d97" />
+We note that this region is not sensitive to $q_{axis}$ close to 1.

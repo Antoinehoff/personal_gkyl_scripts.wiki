@@ -1,0 +1,82 @@
+## Solving for a cubic q profile
+We want here to derive an analytical expression for a cubic q profile that matches given boundary conditions.
+
+##### Example quadratic derivation
+The quadratic case is obtain by solving for a parabola that matches the following boundary conditions:
+1. at $r=0$, $q(0) = q_{axis}$, axis safety factor,
+2. at $r=a$, $q(a) = q_{lcfs}$, last closed flux surface safety factor,
+3. at $r=0$, $\hat s(0) = 0.0$, vanishing magnetic shear at the axis.
+
+Given the quadratic form
+$$
+q(r) = c_2 r^2 + c_1 r + c_0,
+$$
+the normalized magnetic shear is given by
+$$
+\hat s(r) = \frac{r}{q} \frac{dq}{dr} = \frac{r}{c_2 r^2 + c_1 r + c_0} (2 c_2 r + c_1).
+$$
+Applying the boundary conditions, we find
+- From condition 1: $c_0 = q_{axis}$,
+- From condition 3: $c_1 = 0$,
+- From condition 2: $c_2 = \frac{q_{lcfs} - q_{axis}}{a^2}$.
+
+Thus, the quadratic q profile is given by
+$$
+q(\rho) = \left(q_{lcfs} - q_{axis}\right) \rho^2 + q_{axis},
+$$
+and the shear
+$$
+\hat s(\rho) = \frac{2 \Delta q \rho^2}{q_{axis} + \Delta q \rho^2} = \frac{2 \Delta q}{q_{axis}/\rho^2 + \Delta q},
+$$
+where $\rho = r/a$ is the normalized minor radius and $\Delta q = q_{lcfs} - q_{axis}$.
+The quadratic model has the following properties:
+- $\hat s(\rho) \geq 0$, the shear is always positive,
+- $0 \leq \hat s(\rho) \leq 2$, the shear is bounded.
+
+The second property is limiting the validity of this model when considering tokamak boundary, since typical values of the shear at the edge can be larger than 2. This motivates the cubic model derived next.
+
+### Cubic derivation
+For the cubic case, we want to solve for a cubic polynomial that matches the following boundary conditions:
+1. at $r=0$, $q(0) = q_{axis}$, axis safety factor,
+2. at $r=a$, $q(a) = q_{lcfs}$, last closed flux surface safety factor,
+3. at $r=0$, $\hat s(0) = 0.0$, vanishing magnetic shear at the axis,
+4. at $r=a$, $\hat s(a) = \hat s_{lcfs}$, specified magnetic shear at the last closed flux surface.
+Given the cubic form
+$$
+q(\rho) = c_3 \rho^3 + c_2 \rho^2 + c_1 \rho + c_0,
+$$
+the normalized magnetic shear is given by
+$$
+\hat s(r) = \frac{r}{q} \frac{dq}{dr} = \frac{r}{c_3 r^3 + c_2 r^2 + c_1 r + c_0} (3 c_3 r^2 + 2 c_2 r + c_1).
+$$
+Applying the boundary conditions, we find
+- From condition 1: $c_0 = q_{axis}$,
+- From condition 3: $c_1 = 0$,
+- From condition 2: $c_2 a^2 + c_3 a^3 = q_{lcfs} - q_{axis} =: \Delta q$ [A],
+- From condition 4: $3 c_3 a^2 + 2 c_2 a - \hat s_{lcfs} q_{lcfs} = 0$ [B].
+Solving the system of equations [A] and [B], we find
+$$
+c_2 = \frac{3 (q_{lcfs} - q_{axis}) - a \hat s_{lcfs} q_{lcfs}}{a^2},
+$$
+$$
+c_3 = \frac{a \hat s_{lcfs} q_{lcfs} - 2 (q_{lcfs} - q_{axis})}{a^3}.
+$$
+Thus, the cubic q profile is given by
+$$
+q(\rho) = \left[\alpha - 2 \Delta q\right] \rho^3 + \left[3 \Delta q - \alpha\right] \rho^2 + q_{axis},
+$$
+and the shear
+$$
+\hat s(\rho) = \frac{\rho}{q(\rho)} \left[3 \left(\alpha - 2 \Delta q\right) \rho^2 + 2 \left(3 \Delta q - \alpha\right) \rho\right],
+$$
+where $\Delta q = q_{lcfs} - q_{axis}$, $\alpha = \hat s_{lcfs} q_{lcfs}$, and $\rho = r/a$ is the normalized minor radius.
+##### Properties and limitations
+This cubic model allows for a higher shear at the boundary but has two limitations.
+First the shear is negative in a region close to the axis as soon as we impose $\hat s_{lcfs} > 3$. This is seen by looking for the roots of the shear expression, which are given by $\rho=0$ and
+$$
+\rho_1 = \frac{2\alpha - 6 \Delta q}{3 \alpha - 6 \Delta q}.
+$$
+This root can be avoided only if $\rho_1 \leq 0$, which gives the condition
+$$
+\frac{1}{3} \hat s_{lcfs} \leq 1 - \frac{q_{axis}}{q_{lcfs}} \leq \frac{1}{2} \hat s_{lcfs}.
+$$
